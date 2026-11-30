@@ -26,7 +26,7 @@ Declara, como mínimo:
 | `acceso_vivo` | cómo se llega a los sistemas que hay que verificar |
 | `notas:` `cola` · `archivo` · `panorama` · `decisiones` · `bitacora` · `arranque` | los nombres reales de las seis notas del ciclo |
 | `marco` | dónde vive la copia local del método y sus parches |
-| `canon` | **de qué repositorio se jala el método.** Por omisión el oficial; declararlo gana — un espejo, un derivado, o una copia bajo otra cuenta. **Quien declare uno distinto declara también quién lo sincroniza y cada cuánto** |
+| `canon` | **de dónde se jala el método: un repositorio o una ruta local.** Por omisión el oficial; declararlo gana — un espejo, un derivado, una copia bajo otra cuenta, o una ruta que pone al día el entorno. **Quien declare uno distinto declara también quién lo sincroniza y cada cuánto** |
 | `antes_de_medir` | enganche opcional: qué correr antes del paso 0 (desbloquear una llave, montar algo) |
 | `despues_de_escribir` | enganche opcional: qué correr tras el paso 4 |
 | `avisos_del_dominio` | lista corta de trampas propias que el motor debe respetar al escribir |
