@@ -41,15 +41,18 @@ Los estados y su registro están en el marco del dominio. Recordar que **descart
 
 **Dos cosas, las dos baratas y las dos calladas cuando no hay nada:**
 
-**La versión del marco.** Lee la versión publicada en el canon que declare el dominio y
-compárala con la del master local. Si hay una más nueva **y su `UPGRADE_v<N>.md` está
+**La versión del marco.** Lee la versión del master en el canon que declare el dominio en su
+clave `canon` —la publicada si es un repositorio, la del `MARCO_Inicial.md` de esa carpeta si es
+una ruta local— y compárala con la del master local. **Nunca contra la copia local misma**:
+compararla consigo misma dice siempre *«al día»*. Si hay una más nueva **y su `UPGRADE_v<N>.md` está
 publicado junto al master**, dilo en una línea:
 
 > *«El canon está en v3.7 y este dominio en v3.6. Su guía de salto está publicada — corre
 > `/vuelamind-upgrade` cuando quieras.»*
 
 **Los skills instalados.** El canon trae `herramientas/comprobar_skills.py`, que compara lo
-instalado contra `skills/MD5SUM.txt` mirando las dos formas de instalación. Si reporta
+instalado contra `skills/MD5SUM.txt` mirando las dos formas de instalación. Se le pasa el canon
+declarado: `--canon <url|ruta>`. Sale con 2 si no pudo leer el inventario. Si reporta
 deriva, nómbrala. Si no, no se dice nada.
 
 > [!important] Por qué esto vive aquí y no en el comando de escalar
@@ -67,6 +70,8 @@ deriva, nómbrala. Si no, no se dice nada.
 1. **No bloquea nunca.** Sin red, sin credencial o sin alcanzar el canon: **una línea diciendo
    que no se pudo comprobar, y seguir**. Un arranque que falla porque no pudo consultar un
    servidor remoto es peor que no avisar.
+   **La línea dice de dónde intentó leer, y no se le pregunta a la persona qué hacer**: la
+   fuente la decide la clave `canon`.
 2. **Silencio cuando estás al día.** Ni una línea. **Lo sano no se reporta** — un aviso que
    sale todos los días deja de leerse, y entonces tampoco se lee el día que importa.
 3. **Avisa, no actúa.** No propone saltar, no pregunta si quieres, no toca nada. La decisión

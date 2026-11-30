@@ -15,9 +15,14 @@ formas de instalacion que existen (archivo suelto en commands/, o carpeta con
 SKILL.md dentro de skills/) y dice cuales difieren. No escribe nada, no toca
 nada y no manda nada a ningun sitio.
 
-SALIDAS: 0 si todo cuadra, 1 si alguno difiere o no esta instalado. Un
-instalado que el inventario no lista no cambia la salida. Se prueban las dos
-salidas, no solo el 0.
+USO: comprobar_skills.py [--canon <url|ruta>]. Sin --canon, el oficial. Con
+una ruta, lee <ruta>/skills/MD5SUM.txt: es la copia local que el manifiesto
+declara en su clave `canon`. Se le pasa la que declare el dominio.
+
+SALIDAS: 0 si todo cuadra, 1 si alguno difiere o no esta instalado, 2 si no
+pudo leer el inventario (sin red, sin credencial, canon privado o ruta que no
+existe): dice de donde intento leer y no compara nada. Un instalado que el
+inventario no lista no cambia la salida. Se prueban las salidas, no solo el 0.
 
 SI TU DOMINIO NO EJECUTA COSAS BAJADAS DE INTERNET, no lo bajes: el canon YA
 publica skills/MD5SUM.txt, que es todo lo que hace falta. La receta cabe en
@@ -39,10 +44,26 @@ tienes instalados y el inventario no lista, que es la mitad ciega del problema.
 
 import hashlib, os, sys, urllib.request
 
-CANON = "https://raw.githubusercontent.com/akatzin/vuelamind/main/skills/MD5SUM.txt"
-BASE  = os.path.expanduser("~/.claude")
+OFICIAL = "https://raw.githubusercontent.com/akatzin/vuelamind/main"
+BASE    = os.path.expanduser("~/.claude")
 
-inv = urllib.request.urlopen(CANON, timeout=20).read().decode()
+canon = OFICIAL
+args = sys.argv[1:]
+if args[:1] == ["--canon"] and len(args) == 2:
+    canon = args[1]
+elif args:
+    sys.exit("uso: comprobar_skills.py [--canon <url|ruta>]")
+
+origen = canon.rstrip("/") + "/skills/MD5SUM.txt"
+try:
+    if canon.startswith(("http://", "https://")):
+        inv = urllib.request.urlopen(origen, timeout=20).read().decode()
+    else:
+        origen = os.path.expanduser(origen)
+        inv = open(origen, encoding="utf-8").read()
+except Exception as e:
+    print("NO SE PUDO COMPROBAR: no pude leer %s (%s)" % (origen, e))
+    sys.exit(2)
 filas = [l.split(None, 1) for l in inv.splitlines() if l.strip()]
 
 viejos, ok, ausentes = [], 0, []

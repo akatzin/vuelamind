@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.20.0
+version: 3.21.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -383,7 +383,7 @@ distintas las declara en su manifiesto, que gana siempre sobre la convención.
 | El andamiaje del asistente | **`<proyecto>/.claude/`** |
 | Carpetas de otros programas | no se pregunta; si algo choca, se descubre y se declara |
 | La ruta como identificador | no se pregunta |
-| De dónde se trae el método | **el canon oficial** — y **`canon` en el manifiesto lo sobrescribe**: un espejo, un derivado, o una copia bajo otra cuenta |
+| De dónde se trae el método | **el canon oficial** — y **`canon` en el manifiesto lo sobrescribe**: un espejo, un derivado, una copia bajo otra cuenta, o una ruta local que pone al día el entorno |
 | Qué se comparte entre dominios | **nada: los vaults son personales, siempre** |
 | Lo aprendido | **se queda en el dominio.** No hay camino al canon |
 
@@ -403,15 +403,18 @@ distintas las declara en su manifiesto, que gana siempre sobre la convención.
 > *(2026-10-14: un dominio nació dentro de la copia del canon por un `cd` del asistente.)*
 
 > [!important] `canon` manda sobre esta convención
-> La clave `canon` del manifiesto declara **de qué repositorio se jala el método**, y admite un
+> La clave `canon` del manifiesto declara **de dónde se jala el método** —un repositorio o una ruta local—, y admite un
 > espejo o un derivado. **La convención de arriba es el valor por omisión, no una atadura.**
 >
 > **No la contesta quien nace: la trae puesta la copia que le dieron.** Quien instala desde la
-> plantilla de una organización hereda su `canon` sin ver la clave.
+> plantilla de una organización hereda su `canon` sin ver la clave. **Si el entorno trae la
+> variable `VUELAMIND_CANON_ORIGEN`**, el nacimiento escribe esa ruta en `canon` con su dueño
+> —*«una copia que pone al día el entorno»*— y no pregunta nada.
 >
 > **Casos en los que declararlo es lo correcto:** una organización cuya cadena de suministro
 > debe apuntar a su propia cuenta; una copia auditada y congelada en una versión revisada; un
-> despliegue empaquetado, donde lo que se revisa es de dónde salió lo que hay dentro.
+> despliegue empaquetado, donde lo que se revisa es de dónde salió lo que hay dentro; un entorno
+> que no alcanza el repositorio oficial y trae su propia copia, puesta al día por él.
 
 > [!warning] Un canon declarado necesita dueño y cadencia
 > **Una copia que nadie actualiza es un canon congelado que se ve sano.** El aviso de versión
@@ -1022,7 +1025,7 @@ Y dos corolarios:
 | `acceso_vivo` | cómo se llega a los sistemas que hay que verificar |
 | `notas:` `cola` · `archivo` · `panorama` · `decisiones` · `bitacora` · `arranque` | los nombres reales de las seis notas del ciclo |
 | `marco` | dónde vive la copia local del método y en qué nota registra esta instancia lo aplicado |
-| `canon` | **de qué repositorio se jala el método**. Default: el oficial. Un derivado se nombra; `—` solo si el aislamiento se eligió en la entrevista |
+| `canon` | **de dónde se jala el método**: un repositorio o una ruta local. Default: el oficial. Un derivado o una ruta se nombra, con quién la pone al día; `—` solo si el aislamiento se eligió en la entrevista |
 | `antes_de_medir` | enganche opcional: qué correr antes de medir (desbloquear una llave, montar algo) |
 | `despues_de_escribir` | enganche opcional: qué correr tras escribir |
 | `avisos_del_dominio` | lista corta de trampas propias que el motor debe respetar al escribir |

@@ -16,7 +16,7 @@ Sube el dominio actual a la **última versión liberada** de la plantilla, **sea
 ## Qué hace
 
 1. **Localizar el marco** — por el manifiesto del dominio (clave `marco:`); si no hay manifiesto, por las memorias; si tampoco, preguntar.
-2. **Leer la versión del master vivo** y compararla con la copia local del dominio. **Se comparan las versiones enteras, no solo la mayor.**
+2. **Leer la versión del master vivo** —el del canon que declare la clave `canon` del manifiesto: la publicada si es un repositorio, la del `MARCO_Inicial.md` de esa carpeta si es una ruta local— y compararla con la copia local del dominio. **Si no se alcanza**, dilo en una línea, con de dónde intentaste leer, y detente: sin el master vivo no hay salto, y no se le pregunta a la persona de dónde sacarlo. **Se comparan las versiones enteras, no solo la mayor.**
    - **Misma versión exacta** → no hay nada que escalar: *"estás en la línea base vigente; los parches del día llegan por el arranque"*. Fin.
    - **Hay una versión más nueva, mayor o menor** → sigue.
 
