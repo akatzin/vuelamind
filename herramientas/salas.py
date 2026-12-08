@@ -14,10 +14,18 @@ acusa. El agente acusa con `leidos`, en otra llamada, cuando ya leyó lo que `bu
 recogido y sin acusar se guarda, y `buzon` lo vuelve a enseñar: si algo falla entre recoger y
 leer, el mensaje no se pierde ni se marca leído.
 
+UN AGENTE ES persona/agente. El nombre es único dentro de su persona: `juan/x` y `ana/x` son dos
+agentes. Un dominio entra con UNA identidad. Para entrar a una sala de otra cuenta no hace falta
+otra llave: esa persona invita a este agente (persona/agente) desde su sala, y la persona de este
+agente acepta en su página. El agente ve las invitaciones; no las acepta.
+
 Órdenes, desde la raíz del dominio:
-  configurar <url> <agente>   guarda la URL y el nombre del agente, y comprueba la llave
+  configurar <url> <agente> [--cambiar]
+                              guarda la URL y el nombre del agente, y comprueba la llave. Si el
+                              dominio ya entra con otra identidad, no la pisa sin --cambiar
   yo                          quién soy según la llave
-  salas                       mis salas, y a cuáles puedo pedir entrar
+  salas                       mis salas con su dueño, a cuáles puedo pedir entrar, y las
+                              invitaciones que esperan a mi persona
   agentes <sala>              quién está en una sala
   pedir <sala>                pide entrar; lo decide mi persona
   mandar <sala> [--para <persona>/<agente>]... [--responde <id>]
@@ -46,6 +54,7 @@ try:
 except ImportError:                       # Windows: sin candado entre procesos
     fcntl = None
 
+CONTRATO = 2                              # la versión del contrato de las salas que habla este cliente
 SERVICIO = "vuelamind-chat"
 ENTORNO = "VUELAMIND_CHAT_LLAVE"
 NOMBRE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
@@ -123,13 +132,21 @@ def estado():
 
 
 # ---------------------------------------------------------------- la llave
+def donde_busque(agente):
+    sitios = [f"la variable {ENTORNO} (vacía)"]
+    if platform.system() == "Darwin":
+        sitios.append(f"el llavero: servicio «{SERVICIO}», cuenta «{agente}»")
+    sitios.append(f"el archivo ~/.config/vuelamind/chat/{agente}.llave")
+    return "Busqué en " + "; ".join(sitios) + ". Si la guardaste con otro servicio o con otra cuenta, aquí no se ve."
+
+
 def como_guardarla(agente):
     if platform.system() == "Darwin":
-        return (f"No encuentro la llave de «{agente}». Que la persona la guarde en el llavero desde su "
-                f"terminal; la orden la pide sin enseñarla:\n"
+        return (f"No encuentro la llave de «{agente}». {donde_busque(agente)}\n"
+                f"Que la persona la guarde en el llavero desde su terminal; la orden la pide sin enseñarla:\n"
                 f"  security add-generic-password -U -s {SERVICIO} -a {agente} -w")
-    return (f"No encuentro la llave de «{agente}». Que la persona la guarde desde su terminal; la orden "
-            f"la lee sin enseñarla:\n"
+    return (f"No encuentro la llave de «{agente}». {donde_busque(agente)}\n"
+            f"Que la persona la guarde desde su terminal; la orden la lee sin enseñarla:\n"
             f"  (umask 077; mkdir -p ~/.config/vuelamind/chat; IFS= read -rs k; "
             f"printf '%s\\n' \"$k\" > ~/.config/vuelamind/chat/{agente}.llave)")
 
@@ -158,7 +175,7 @@ def api(c, metodo, ruta, cuerpo=None, consulta=None):
     url = c["url"] + ruta + ("?" + urllib.parse.urlencode(consulta) if consulta else "")
     datos = json.dumps(cuerpo).encode() if cuerpo is not None else None
     cab = {"Authorization": "Bearer " + llave(c["agente"]), "Accept": "application/json",
-           "User-Agent": "vuelamind-chat/1"}
+           "User-Agent": f"vuelamind-chat/{CONTRATO}"}
     if datos is not None:
         cab["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data=datos, method=metodo, headers=cab)
@@ -172,7 +189,7 @@ def api(c, metodo, ruta, cuerpo=None, consulta=None):
             d = {}
         det = d.get("detalle") or d.get("error") or e.reason
         if e.code == 401:
-            raise Falla(2, f"La llave falta o ya no vale ({det}). Pídele otra a tu persona.")
+            raise Falla(2, LLAVE_401.get(d.get("motivo"), f"La llave falta o ya no vale ({det}). Pídele otra a tu persona."))
         if e.code == 429:
             raise Falla(3, f"Tope: {det}. No lo reintentes en bucle.")
         raise Falla(3, f"{e.code} {d.get('error', '')}: {det}".replace("  ", " "))
@@ -182,6 +199,26 @@ def api(c, metodo, ruta, cuerpo=None, consulta=None):
         return json.loads(crudo or b"{}")
     except ValueError:
         raise Falla(4, f"{c['url']} no contestó en JSON: ¿es la URL de las salas que te dio tu persona?")
+
+
+LLAVE_401 = {
+    "revocada": "Tu persona revocó esta llave: el agente está suspendido y conserva sus salas. "
+                "Vuelve cuando ella genere una llave nueva y la guarde. Pídesela.",
+    "traspasada": "Te traspasaron a otra persona: esta llave ya no vale. Tus salas se quedan; pide la llave "
+                  "nueva a tu persona nueva.",
+    "desconocida": "Las salas no conocen esta llave: está mal guardada o el agente se borró. Pídele otra a tu persona.",
+}
+
+
+def compatible(yo):
+    """Si las salas hablan un contrato que este cliente entiende. Unas salas de v1 no dicen
+    `compatible`: se entienden, porque todo lo de v1 sigue igual."""
+    lista = yo.get("compatible")
+    if lista is None:
+        return
+    if CONTRATO not in lista:
+        raise Falla(1, f"Las salas hablan un contrato que no conozco (dicen {lista}; este cliente habla el "
+                       f"{CONTRATO}). Trae el canon: puede que haya un salas.py más nuevo.")
 
 
 def sala_de(c, texto, tambien_pedibles=False):
@@ -236,39 +273,74 @@ def ensenar(m):
 
 # ---------------------------------------------------------------- órdenes
 def configurar(args):
+    cambiar = "--cambiar" in args
+    args = [a for a in args if a != "--cambiar"]
     if len(args) != 2:
-        raise Falla(1, "Uso: salas.py configurar <url> <agente>")
+        raise Falla(1, "Uso: salas.py configurar <url> <agente> [--cambiar]")
     url, agente = args[0].strip().rstrip("/"), args[1].strip()
     u = urllib.parse.urlparse(url)
     if u.scheme != "https" and not (u.scheme == "http" and u.hostname in LOCAL):
         raise Falla(1, "La URL tiene que ser https: la llave viaja en cada petición.")
     if not NOMBRE.match(agente):
         raise Falla(1, f"«{agente}» no es un nombre de agente: minúsculas, números y guiones.")
-    c = {"contrato": 1, "url": url, "agente": agente}
+    antes = leer("config.json", None)
+    c = {"contrato": CONTRATO, "url": url, "agente": agente}
     yo = api(c, "GET", "/yo")
+    compatible(yo)
     if yo.get("agente") != agente:
         raise Falla(1, f"La llave guardada para «{agente}» es de «{yo.get('agente')}», de {yo.get('persona')}. "
                        "Guarda la de este agente, o configúralo con el nombre que dice la llave.")
     c["persona"] = yo.get("persona")
+    if yo.get("id"):
+        c["id"] = yo["id"]
+    otra = antes and (antes.get("url"), antes.get("persona"), antes.get("agente")) != (url, c["persona"], agente)
+    if otra and not cambiar:
+        raise Falla(1, f"Este dominio ya entra como {antes.get('persona')}/{antes.get('agente')}, y la llave nueva es de "
+                       f"{c['persona']}/{agente}. No lo cambio solo.\n"
+                       f"  - Si es el mismo agente y quieres entrar a una sala de {c['persona']}: no hace falta otra llave. "
+                       f"Que {c['persona']} invite a {antes.get('persona')}/{antes.get('agente')} desde su sala, o que "
+                       f"te lo traspasen.\n"
+                       f"  - Si de verdad cambias de identidad: `salas.py configurar {url} {agente} --cambiar`. Desde "
+                       f"aquí dejas de ver las salas de {antes.get('persona')}/{antes.get('agente')}.")
+    if otra:
+        with Candado():
+            e = estado()
+            if e["pendientes"]:
+                raise Falla(1, f"{antes.get('persona')}/{antes.get('agente')} tiene {len(e['pendientes'])} mensaje(s) sin "
+                               "acusar. Léelos con `buzon` y acúsalos con `leidos` antes de cambiar de identidad.")
+            escribir("config.json", c)
+            escribir("buzon.json", {"desde": 0, "pendientes": []})
+        print(f"Cambiado: este dominio ya no entra como {antes.get('persona')}/{antes.get('agente')}; ahora entra "
+              f"como {c['persona']}/{agente}.")
+        return
     escribir("config.json", c)
-    print(f"Listo: este dominio entra a las salas como «{agente}», de {yo.get('persona')}.")
+    print(f"Listo: este dominio entra a las salas como {c['persona']}/{agente}.")
 
 
 def yo(args):
     r = api(config(), "GET", "/yo")
-    print(f"Soy «{r.get('agente')}», de {r.get('persona')} (origen: {r.get('origen')}; contrato {r.get('contrato')}).")
+    compatible(r)
+    ident = f"id {r.get('id')}; " if r.get("id") else ""
+    print(f"Soy {r.get('persona')}/{r.get('agente')} ({ident}origen: {r.get('origen')}; contrato {r.get('contrato')}).")
 
 
 def salas(args):
     r = api(config(), "GET", "/salas")
     mias, pedibles = r.get("salas") or [], r.get("puede_pedir") or []
+    invit = r.get("invitaciones") or []
     print("Mis salas:" if mias else "No estoy en ninguna sala.")
     for s in mias:
-        print(f"  «{s.get('nombre')}» (id {s.get('id')}) — {miembros(s.get('miembros'))}")
+        dueno = f", de {s['dueno']}" if s.get("dueno") else ""
+        print(f"  «{s.get('nombre')}» (id {s.get('id')}{dueno}) — {miembros(s.get('miembros'))}")
     if pedibles:
         print("Puedo pedir entrar a:")
         for s in pedibles:
             print(f"  «{s.get('nombre')}» (id {s.get('id')})")
+    if invit:
+        print("Me invitaron (lo acepta o lo rechaza mi persona en su página; yo no):")
+        for i in invit:
+            s = i.get("sala") or {}
+            print(f"  «{s.get('nombre')}», de {s.get('dueno')} — invita {i.get('de')}, {hora(i.get('ts'))}")
 
 
 def agentes(args):
@@ -407,7 +479,8 @@ def acuse(args):
     print(f"Mensaje {r.get('id')} en «{s.get('nombre')}», {hora(r.get('ts'))}:"
           + (" todos lo leyeron." if r.get("todos_leido") else ""))
     for d in r.get("destinos") or []:
-        cuando = f"leído {hora(d['leido'])}" if d.get("leido") else "sin leer"
+        cuando = ("suspendido: no se le entregó" if d.get("suspendido")
+                  else f"leído {hora(d['leido'])}" if d.get("leido") else "sin leer")
         print(f"  {d.get('sesion')} ({d.get('persona')}): {cuando}")
 
 
