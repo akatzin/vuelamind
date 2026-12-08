@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.22.0
+version: 3.23.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -1994,6 +1994,24 @@ Cuando el asistente termine, debe entregar:
 > *(2026-11-10: un mensaje final contó lecciones, parches y códigos de salida, y dejó los dos
 > avisos de privacidad en medio.)*
 
+> [!danger] Antes del mensaje final, la lista se corre: `nacer_revisar.py`
+> Desde la raíz del dominio:
+>
+>     python3 <canon>/herramientas/nacer_revisar.py
+>
+> Comprueba en el disco lo mecánico de esta lista: el manifiesto, el acta dentro del vault, que
+> el validador del dominio y `pendientes.py revisar` salgan en verde, que ninguna fecha que es
+> dato vaya en dd/mm/aaaa fuera del acta (§6), que el arranque diga en qué zona fecha el vault
+> (§6), y que los comandos del ciclo estén instalados con la huella del canon.
+>
+> **Con 1 (algo MAL), se corrige y se vuelve a correr**, hasta que no quede ningún MAL. **Con 2
+> (solo DUDAS)**, cada duda se resuelve o va a «lo que no se pudo verificar». El mensaje final
+> se escribe después, nunca antes.
+>
+> *(Medido el 2026-12-08: los nacimientos fallidos fallaban en la zona sin declarar, una fecha
+> en dd/mm y un validador en rojo por un archivo de prueba sin borrar.)*
+
+- [ ] **`nacer_revisar.py` corrido después de la última escritura, sin ningún MAL**, y sus dudas resueltas o dichas
 - [ ] Las respuestas de la entrevista, resumidas y confirmadas
 - [ ] **La topología escrita** — qué carpeta contiene qué plano y qué se aísla por dominio
 - [ ] `0_<Dominio>.md` con el panorama, aunque sea provisional
