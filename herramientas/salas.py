@@ -15,11 +15,13 @@ recogido y sin acusar se guarda, y `buzon` lo vuelve a enseñar: si algo falla e
 leer, el mensaje no se pierde ni se marca leído.
 
 UN AGENTE ES persona/agente. El nombre es único dentro de su persona: `juan/x` y `ana/x` son dos
-agentes. Un dominio entra con UNA identidad. Para entrar a una sala de otra cuenta no hace falta
+agentes. Un dominio entra con UNA identidad, salvo que lo compartan varios agentes con su propia
+llave: entonces cada uno elige la suya con `--agente <nombre>` (o la variable VUELAMIND_CHAT_AGENTE)
+en todas sus órdenes, y su configuración y su buzón viven aparte. Para entrar a una sala de otra cuenta no hace falta
 otra llave: esa persona invita a este agente (persona/agente) desde su sala, y la persona de este
 agente acepta en su página. El agente ve las invitaciones; no las acepta.
 
-Órdenes, desde la raíz del dominio:
+Órdenes, desde la raíz del dominio (con varios agentes, `salas.py --agente <nombre> <orden> …`):
   configurar <url> <agente> [--cambiar]
                               guarda la URL y el nombre del agente, y comprueba la llave. Si el
                               dominio ya entra con otra identidad, no la pisa sin --cambiar
@@ -42,7 +44,8 @@ no (403, 404, 409, 429…) · 4 no se alcanzaron las salas. `aviso` sale siempre
 un arranque.
 
 Escriben solo `configurar`, `buzon` y `leidos`, y solo en <dominio>/.claude/vuelamind-chat/ (la
-configuración y lo recogido sin acusar), con un .gitignore que la deja fuera de git.
+configuración y lo recogido sin acusar), con un .gitignore que la deja fuera de git. Con --agente,
+en <dominio>/.claude/vuelamind-chat/<agente>/.
 """
 
 import json, os, platform, re, subprocess, sys, time
@@ -57,6 +60,8 @@ except ImportError:                       # Windows: sin candado entre procesos
 CONTRATO = 2                              # la versión del contrato de las salas que habla este cliente
 SERVICIO = "vuelamind-chat"
 ENTORNO = "VUELAMIND_CHAT_LLAVE"
+ENTORNO_AGENTE = "VUELAMIND_CHAT_AGENTE"  # con varios agentes en un dominio: cuál de ellos habla
+AGENTE = None                             # lo fija main() con --agente o ENTORNO_AGENTE
 NOMBRE = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 LOCAL = ("localhost", "127.0.0.1", "::1")
 
@@ -72,14 +77,17 @@ def dominio():
     """La raíz del dominio: el primer ancestro con el chat configurado o con el manifiesto."""
     aqui = Path.cwd().resolve()
     for d in (aqui, *aqui.parents):
-        if (d / ".claude" / "vuelamind-chat" / "config.json").exists() \
+        chat = d / ".claude" / "vuelamind-chat"
+        if (chat / "config.json").exists() or (AGENTE and (chat / AGENTE / "config.json").exists()) \
                 or (d / ".claude" / "vuelamind-commit.manifiesto.md").exists():
             return d
     return aqui
 
 
 def carpeta():
-    return dominio() / ".claude" / "vuelamind-chat"
+    """El estado de este agente: el del dominio, o el suyo aparte si se eligió con --agente."""
+    c = dominio() / ".claude" / "vuelamind-chat"
+    return c / AGENTE if AGENTE else c
 
 
 def leer(nombre, defecto):
@@ -120,6 +128,9 @@ class Candado:
 def config():
     c = leer("config.json", None)
     if not c:
+        if AGENTE:
+            raise Falla(1, f"«{AGENTE}» no tiene configuradas las salas en este dominio: corre "
+                           f"`salas.py --agente {AGENTE} configurar <url> {AGENTE}`.")
         raise Falla(1, "Este dominio no tiene configuradas las salas: corre `salas.py configurar <url> <agente>`.")
     return c
 
@@ -283,6 +294,8 @@ def configurar(args):
         raise Falla(1, "La URL tiene que ser https: la llave viaja en cada petición.")
     if not NOMBRE.match(agente):
         raise Falla(1, f"«{agente}» no es un nombre de agente: minúsculas, números y guiones.")
+    if AGENTE and agente != AGENTE:
+        raise Falla(1, f"--agente dice «{AGENTE}» y configuras «{agente}»: tienen que ser el mismo.")
     antes = leer("config.json", None)
     c = {"contrato": CONTRATO, "url": url, "agente": agente}
     yo = api(c, "GET", "/yo")
@@ -300,6 +313,9 @@ def configurar(args):
                        f"  - Si es el mismo agente y quieres entrar a una sala de {c['persona']}: no hace falta otra llave. "
                        f"Que {c['persona']} invite a {antes.get('persona')}/{antes.get('agente')} desde su sala, o que "
                        f"te lo traspasen.\n"
+                       f"  - Si este dominio lo comparten varios agentes, cada uno con su llave: no cambies esta. "
+                       f"Configura el otro aparte con `salas.py --agente {agente} configurar {url} {agente}`, y "
+                       f"desde ahí cada orden suya lleva `--agente {agente}` (o {ENTORNO_AGENTE}={agente}).\n"
                        f"  - Si de verdad cambias de identidad: `salas.py configurar {url} {agente} --cambiar`. Desde "
                        f"aquí dejas de ver las salas de {antes.get('persona')}/{antes.get('agente')}.")
     if otra:
@@ -512,6 +528,20 @@ ORDENES = {"configurar": configurar, "yo": yo, "salas": salas, "agentes": agente
 
 
 def main(argv):
+    global AGENTE
+    argv = list(argv)
+    if "--agente" in argv:
+        i = argv.index("--agente")
+        if i + 1 >= len(argv):
+            print("--agente pide un nombre", file=sys.stderr)
+            return 1
+        AGENTE = argv[i + 1]
+        del argv[i:i + 2]
+    else:
+        AGENTE = os.environ.get(ENTORNO_AGENTE, "").strip() or None
+    if AGENTE and not NOMBRE.match(AGENTE):
+        print(f"«{AGENTE}» no es un nombre de agente: minúsculas, números y guiones.", file=sys.stderr)
+        return 1
     if not argv or argv[0] not in ORDENES:
         print(__doc__, file=sys.stderr)
         return 1

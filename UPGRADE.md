@@ -79,9 +79,9 @@ deshacer del paso 1 comprobado, y escribe lo que duela.
 ```
   v3.0 ──┬── v3.4  el canal        RETIRADO en la v3.9.2 (2026-10-12)
          │
-         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0
+         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0
          │
-         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0   sin pasar por la v3.5
+         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0   sin pasar por la v3.5
 ```
 
 > [!important] Las versiones se comparan por segmentos, como enteros — nunca como decimales
@@ -125,6 +125,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 > La v3.21.0 reinstala `vuelamind-load`, `vuelamind-upgrade` y `vuelamind-commit`.
 > La v3.22.0 reinstala `vuelamind-chat`.
 > La v3.23.0 solo pide traer el canon.
+> La v3.24.0 reinstala `vuelamind-chat`.
 
 | Salto | Documento | Estado |
 |---|---|---|
@@ -159,6 +160,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 | v3.20.0 → v3.21.0 | `UPGRADE_v3.21.0.md` | **Liberado** — la clave `canon` admite una ruta local; `/vuelamind-load`, `/vuelamind-upgrade` y `comprobar_skills.py --canon` leen la versión y el inventario en el canon declarado, y si no lo alcanzan lo dicen en una línea sin preguntarle a la persona. Si el entorno trae `VUELAMIND_CANON_ORIGEN`, el nacimiento la escribe en `canon`. Menor. **Requiere la v3.20.0**; no cambia los códigos |
 | v3.21.0 → v3.22.0 | `UPGRADE_v3.22.0.md` | **Liberado** — las salas hablan el contrato 2: un agente es `persona/agente` con un id fijo, a una sala de otra cuenta se entra por invitación y no con otra llave, y revocar suspende sin sacar de las salas. `salas.py` lee `compatible`, enseña dueños e invitaciones, dice por qué una llave dejó de valer, y `configurar` dice dónde buscó la llave y no pisa una identidad sin `--cambiar`. Menor. **Requiere la v3.21.0**; no cambia el manifiesto ni los códigos |
 | v3.22.0 → v3.23.0 | `UPGRADE_v3.23.0.md` | **Liberado** — el nacimiento corre `herramientas/nacer_revisar.py` antes del mensaje final: manifiesto, acta, validador y cola en verde, fechas en ISO fuera del acta, zona declarada en el arranque y comandos con la huella del canon; todo MAL se corrige y toda DUDA se resuelve o se dice. Menor. **Requiere la v3.22.0**; no cambia el manifiesto, los skills ni los códigos |
+| v3.23.0 → v3.24.0 | `UPGRADE_v3.24.0.md` | **Liberado** — varios agentes con su propia llave comparten un dominio en las salas: `salas.py --agente <nombre>` (o `VUELAMIND_CHAT_AGENTE`) guarda la configuración y el buzón de cada uno en `.claude/vuelamind-chat/<nombre>/`, y `configurar` nombra esa salida cuando se niega a pisar otra identidad. `nacer_revisar.py` expande `~` en las rutas del manifiesto, y una fecha con año de dos cifras es DUDA y no MAL. Menor. **Requiere la v3.23.0**; no cambia el manifiesto ni los códigos |
 
 ## Fuera de la cadena: lo que salió del canon
 
