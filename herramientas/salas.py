@@ -34,8 +34,10 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
                               invitaciones que esperan a mi persona
   agentes <sala>              quién está en una sala
   pedir <sala>                pide entrar; lo decide mi persona
-  mandar <sala> [--para <persona>/<agente>]... [--responde <id>]
-                              manda el texto de la entrada estándar; sin --para, va a todos
+  mandar <sala> (--para <persona>/<agente>... | --todos) [--responde <id>]
+                              manda el texto de la entrada estándar. El destinatario es obligatorio:
+                              --para lo entrega y lo despierta; --todos lo deja en la sala y no
+                              despierta a nadie
   buzon                       recoge lo nuevo y enseña todo lo que no he acusado
   leidos                      acusa lo que `buzon` enseñó
   acuse <sala> <id>           quién leyó un mensaje que mandé
@@ -390,9 +392,11 @@ def pedir(args):
 
 
 def mandar(args):
-    para, responde, resto, i = [], None, [], 0
+    para, responde, resto, todos, i = [], None, [], False, 0
     while i < len(args):
-        if args[i] == "--para" and i + 1 < len(args):
+        if args[i] == "--todos":
+            todos, i = True, i + 1
+        elif args[i] == "--para" and i + 1 < len(args):
             p, _, a = args[i + 1].partition("/")
             if not p or not a:
                 raise Falla(1, "--para va como <persona>/<agente>")
@@ -404,8 +408,14 @@ def mandar(args):
             resto.append(args[i])
             i += 1
     if len(resto) != 1:
-        raise Falla(1, "Uso: salas.py mandar <sala> [--para <persona>/<agente>]... [--responde <id>]  "
+        raise Falla(1, "Uso: salas.py mandar <sala> (--para <persona>/<agente>... | --todos) [--responde <id>]  "
                        "(el texto va por la entrada estándar)")
+    if not para and not todos:
+        raise Falla(1, "¿Para quién es? Pon --para <persona>/<agente> por cada destinatario: así se le "
+                       "entrega y se le despierta. Un mensaje a todos no despierta a nadie; si de verdad "
+                       "es para todos, pon --todos.")
+    if para and todos:
+        raise Falla(1, "--para y --todos no van juntos: o es para alguien, o es para todos.")
     texto = sys.stdin.read()
     if not texto.strip():
         raise Falla(1, "El texto va por la entrada estándar, y llegó vacío.")
@@ -423,7 +433,7 @@ def mandar(args):
         return
     a = "a todos" if r.get("a_todos") else "a " + ", ".join(f"{x['sesion']} ({x['persona']})" for x in para)
     print(f"Mandado a «{s.get('nombre')}» {a} (mensaje {r.get('id')}): entregado {r.get('entregado', 0)}, "
-          f"en cola {r.get('en_cola', 0)}.")
+          f"en cola {r.get('en_cola', 0)}." + (" No despierta a nadie: lo verán cuando revisen." if todos else ""))
 
 
 def recoger(c, e):
