@@ -57,7 +57,8 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
   aviso                       una línea si hay mensajes sin leer; nada si no hay. No escribe
   colmenas                    de qué colmenas soy miembro, con su versión, y cuáles declaró mi persona
   colmena publicar <archivo>  sube el paquete que armó la colmena al cerrar (un tar.gz). La primera
-                              vez, y con cada miembro nuevo, lo aprueba mi persona
+                              vez, y con cada miembro nuevo, lo aprueba mi persona. El tope lo
+                              ponen las salas: si no cabe, lo dicen con su tope
   colmena bajar [<colmena>]   baja a .claude/colmenas/<id>/ la copia de solo lectura del vault de
                               las colmenas que mi persona declaró en ## colmenas (columna
                               `colmena`), o solo de esa. Borra la copia de la que ya no soy miembro
@@ -697,8 +698,10 @@ def aviso(args):
 
 
 # ---------------------------------------------------------------- colmenas
-TOPE_BYTES = 50 * 1024 * 1024
-TOPE_ARCHIVOS = 20000
+# Al bajar no se abre un paquete desmedido. Es defensa contra un paquete hostil, no el tope de una
+# colmena: ése lo ponen las salas al recibirlo.
+DEFENSA_BYTES = 1024 * 1024 * 1024
+DEFENSA_ARCHIVOS = 100000
 ID_COLMENA = re.compile(r"^[a-z0-9][a-z0-9._-]{0,63}$")
 LEEME = """# {nombre} — copia de solo lectura
 
@@ -737,11 +740,10 @@ def declaradas():
     return salida
 
 
-def revisar_paquete(datos):
-    """Que el paquete sea un tar.gz de archivos y carpetas con rutas relativas, dentro de los topes,
-    con la ficha de la colmena. Devuelve [(ruta, bytes)] de sus archivos."""
-    if len(datos) > TOPE_BYTES:
-        raise Falla(1, f"El paquete pesa {len(datos)} bytes; el tope es {TOPE_BYTES // 2**20} MB.")
+def revisar_paquete(datos, defensa=False):
+    """Que el paquete sea un tar.gz de archivos y carpetas con rutas relativas, con la ficha de la
+    colmena. Con defensa (al bajar), además que no pase de DEFENSA_*: se mide antes de leer cada
+    archivo. Devuelve [(ruta, bytes)] de sus archivos."""
     try:
         tar = tarfile.open(fileobj=io.BytesIO(datos), mode="r:gz")
         miembros_tar = tar.getmembers()
@@ -757,12 +759,13 @@ def revisar_paquete(datos):
         if not m.isreg():
             raise Falla(1, f"El paquete trae «{m.name}», que no es un archivo: ni enlaces ni dispositivos.")
         total += m.size
+        if defensa and (len(archivos) >= DEFENSA_ARCHIVOS or total > DEFENSA_BYTES):
+            tar.close()
+            raise Falla(3, f"El paquete que bajó pasa de {DEFENSA_ARCHIVOS} archivos o "
+                           f"{DEFENSA_BYTES // 2**30} GB descomprimido: no lo abro. Cuéntaselo a tu persona.")
         f = tar.extractfile(m)
         archivos.append((m.name.strip("/"), f.read() if f else b""))
     tar.close()
-    if len(archivos) > TOPE_ARCHIVOS or total > TOPE_BYTES:
-        raise Falla(1, f"El paquete trae {len(archivos)} archivos y {total} bytes; el tope es "
-                       f"{TOPE_ARCHIVOS} archivos y {TOPE_BYTES // 2**20} MB.")
     nombres = {n for n, _ in archivos}
     for ficha in ("hive/hive.md", "hive/members.md"):
         if ficha not in nombres:
@@ -923,7 +926,7 @@ def colmena_bajar(args):
         if codigo == 304:
             print(f"«{x.get('nombre')}»: al día (versión {x.get('version')}).")
             continue
-        guardar_copia(destino, revisar_paquete(datos), x)
+        guardar_copia(destino, revisar_paquete(datos, defensa=True), x)
         etag = {k.lower(): v for k, v in cabeceras.items()}.get("etag")
         if etag:
             etags[x["id"]] = etag
