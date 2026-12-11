@@ -60,8 +60,8 @@ conciliar lo que le proponen sus miembros. Su entrevista es otra y no está en e
 en el paquete `vmp-hive`, que se arranca con *«Inicializa `HIVE.md`»* desde su copia.
 
 - **Si `vmp-hive` está a mano**, se dice eso y se sigue desde `HIVE.md`.
-- **Si no**, se dice que la colmena viene en ese paquete y se detiene. **No se improvisa** una
-  colmena con esta entrevista: su primera pregunta es justo la que una colmena no tiene.
+- **Si no**, se dice que la colmena viene en ese paquete y se detiene. Esta entrevista no hace
+  colmenas: su primera pregunta es justo la que una colmena no tiene.
 
 ### La señal cero — el nombre con el que llegó la carpeta
 
