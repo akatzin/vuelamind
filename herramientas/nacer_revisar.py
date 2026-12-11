@@ -10,7 +10,8 @@ QUÉ MIRA, desde la raíz del dominio (donde vive .claude/vuelamind-commit.manif
   - que el validador del dominio corra (con el intérprete de su shebang) y salga en 0;
     si sale con 2 y dice que algo es no verificable, es DUDA, no MAL
   - que `pendientes.py revisar` salga en 0
-  - que ninguna fecha que es dato vaya en dd/mm/aaaa fuera del acta (el acta copia lo dicho, tal cual)
+  - que ninguna fecha que es dato vaya en dd/mm/aaaa fuera del acta (el acta copia lo dicho, tal cual);
+    con año de dos cifras es DUDA, no MAL: «13/10/13» puede ser una fecha o un esquema de series
   - que el arranque declare la zona en que fecha el vault, o la DUDA si no lo dice
   - que los comandos del ciclo estén instalados (proyecto o nivel personal) con la huella del canon
 No escribe nada ni corrige nada: dice qué falta y dónde. Corregir es de quien nació el dominio.
@@ -46,7 +47,7 @@ def ruta(t):
     """Primera ruta con pinta de archivo en una línea del manifiesto, sin comillas ni formato."""
     m = re.search(r"`([^`]+)`", t.split("|")[-2] if t.count("|") >= 2 else t)
     v = (m.group(1) if m else t.split(":", 1)[-1]).strip().strip("`*").strip()
-    return None if v in ("", "—", "-") else v
+    return None if v in ("", "—", "-") else os.path.expanduser(v)   # «~/…» es la casa de la persona
 
 
 # 1 · el manifiesto
@@ -91,7 +92,7 @@ elif not v:
     duda("el manifiesto declara el validador como «—»: los chequeos se hacen a mano, y hay que decirlo")
 else:
     m = re.search(r"[\w./~-]+\.(?:sh|py)\b", lv)
-    p = RAIZ / (m.group(0) if m else v)
+    p = RAIZ / os.path.expanduser(m.group(0) if m else v)
     if not p.is_file():
         falla(f"el validador declarado no existe: {p.relative_to(RAIZ) if p.is_relative_to(RAIZ) else p}")
     else:
@@ -125,9 +126,17 @@ if vault.is_dir():
         falla("pendientes.py revisar sale con %d: %s" % (r.returncode, " | ".join((r.stdout + r.stderr).strip().splitlines()[:3])))
 
 # 5 · las fechas que son dato, en ISO (Fase 2 §6). El acta no cuenta: copia lo dicho tal cual.
-FECHA = re.compile(r"(?<![\w/])\d{1,2}/\d{1,2}/\d{2,4}(?![\w/])")
+FECHA = re.compile(r"(?<![\w/])(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})(?![\w/])")
+
+
+def es_fecha(m):
+    """Día y mes posibles, en cualquiera de los dos órdenes; si no, no es una fecha."""
+    a, b = int(m.group(1)), int(m.group(2))
+    return 1 <= a <= 31 and 1 <= b <= 31 and min(a, b) <= 12
+
+
 if vault.is_dir():
-    malas = []
+    malas, dudosas = [], []
     for f in sorted(vault.rglob("*.md")):
         if f.name.endswith(".acta.md"):
             continue
@@ -135,12 +144,17 @@ if vault.is_dir():
         for n, l in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if l.lstrip().startswith("```"):
                 cerca = not cerca
-            elif not cerca and FECHA.search(l):
-                malas.append(f"{f.relative_to(RAIZ)}:{n} «{FECHA.search(l).group(0)}»")
+            elif not cerca:
+                for m in FECHA.finditer(l):
+                    if es_fecha(m):
+                        (malas if len(m.group(3)) == 4 else dudosas).append(f"{f.relative_to(RAIZ)}:{n} «{m.group(0)}»")
     if malas:
         falla("fechas en dd/mm/aaaa fuera del acta (van en AAAA-MM-DD): " + ", ".join(malas[:6])
               + (f" y {len(malas) - 6} más" if len(malas) > 6 else ""))
-    else:
+    if dudosas:
+        duda("¿fechas con año de dos cifras? Si son fechas van en AAAA-MM-DD; si son otra cosa (series, "
+             "versiones), se quedan: " + ", ".join(dudosas[:6]) + (f" y {len(dudosas) - 6} más" if len(dudosas) > 6 else ""))
+    if not malas and not dudosas:
         bien("ninguna fecha dd/mm/aaaa fuera del acta")
 
 # 6 · la zona, declarada en el arranque (Fase 2 §6)
