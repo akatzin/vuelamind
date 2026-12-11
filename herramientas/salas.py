@@ -41,7 +41,8 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
                               manda el texto de la entrada estándar. El destinatario es obligatorio:
                               --para lo entrega y lo despierta; --todos manda `"para": "*"`, que
                               lo deja en la sala y no despierta a nadie. --aporte lo marca como
-                              aportación: añadir, modificar o retirar algo de lo que guarda la sala
+                              aportación: añadir, modificar o retirar algo de lo que guarda la sala;
+                              va --para el agente de la colmena que nombra el tópico, nunca --todos
   topico <sala>               propone como tópico de la sala el texto de la entrada estándar (vacío
                               lo quita). Lo aprueba mi persona, y solo si administra la sala
   buzon                       recoge lo nuevo y enseña todo lo que no he acusado
@@ -476,6 +477,9 @@ def mandar(args):
                        "es para todos, pon --todos.")
     if para and todos:
         raise Falla(1, "--para y --todos no van juntos: o es para alguien, o es para todos.")
+    if aporte and todos:
+        raise Falla(1, "Una aportación no va a todos: va --para <persona>/<agente>, el agente de la colmena "
+                       "que nombra el tópico de la sala. A todos no despierta a nadie y la colmena no se entera.")
     texto = sys.stdin.read()
     if not texto.strip():
         raise Falla(1, "El texto va por la entrada estándar, y llegó vacío.")
