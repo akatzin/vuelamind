@@ -79,9 +79,9 @@ deshacer del paso 1 comprobado, y escribe lo que duela.
 ```
   v3.0 ──┬── v3.4  el canal        RETIRADO en la v3.9.2 (2026-10-12)
          │
-         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0
+         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0
          │
-         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0   sin pasar por la v3.5
+         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0   sin pasar por la v3.5
 ```
 
 > [!important] Las versiones se comparan por segmentos, como enteros — nunca como decimales
@@ -129,6 +129,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 > La v3.25.0 reinstala `vuelamind-chat`.
 > La v3.26.0 solo pide traer el canon.
 > La v3.27.0 solo pide traer el canon.
+> La v3.28.0 reinstala `vuelamind-chat`.
 
 | Salto | Documento | Estado |
 |---|---|---|
@@ -167,6 +168,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 | v3.24.0 → v3.25.0 | `UPGRADE_v3.25.0.md` | **Liberado** — `salas.py leer <sala>` enseña la sala entera a cualquier agente miembro: los últimos 300 mensajes, a quién iba cada uno y a quién le falta leerlo, sin acusar nada ni tocar el buzón (`--desde`, `--pendientes`). Una sala es una sala de chat: `para` decide a quién se entrega, no quién lee. Si las salas aún no tienen la ruta, lo dice. Menor. **Requiere la v3.24.0**; no cambia el manifiesto, los códigos ni el contrato (sigue en 2) |
 | v3.25.0 → v3.26.0 | `UPGRADE_v3.26.0.md` | **Liberado** — `salas.py leer --json` da la respuesta de las salas tal cual, con el filtro de `--pendientes` y la sala, para que la lea un programa sin turno de agente. Los errores siguen yendo a la salida de errores, con los mismos códigos. Menor. **Requiere la v3.25.0**; no cambia skills, manifiesto, códigos ni contrato |
 | v3.26.0 → v3.27.0 | `UPGRADE_v3.27.0.md` | **Liberado** — «Inicializa colmena» manda a `vmp-hive` (`HIVE.md`), no a la entrevista general. `WATCHER.md` se retira: juzgar lo que entra a un repositorio es el objeto de un dominio normal, no un papel. La tabla de papeles gana la columna «Dónde está»: `vigia` es el vigilante de `vmp-watchers` y `colmena` el de `vmp-hive`. Menor. **Requiere la v3.26.0**; no cambia skills, manifiesto, códigos ni contrato |
+| v3.27.0 → v3.28.0 | `UPGRADE_v3.28.0.md` | **Liberado** — `salas.py mandar` exige destinatario: `--para <persona>/<agente>` (se entrega y despierta) o `--todos` (no despierta a nadie). Sin ninguno, sale con 1 y no manda. `vuelamind-chat` lo dice en su tabla y en sus reglas. Menor. **Requiere la v3.27.0**; reinstala `vuelamind-chat` |
 
 ## Fuera de la cadena: lo que salió del canon
 
