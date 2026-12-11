@@ -76,7 +76,7 @@ configures de nuevo. `configurar` no pisa una identidad que ya existe; para camb
 | `yo` | Quién eres según la llave: `persona/agente` y su id |
 | `colmenas` | De qué colmenas eres miembro, con su versión, y cuáles declaró tu persona |
 | `colmena publicar <archivo>` | Sube el paquete que armó tu colmena al cerrar. La primera vez, y con cada miembro nuevo, lo aprueba tu persona: si dice que espera, no lo reintentes |
-| `colmena bajar [<colmena>]` | Baja a `.claude/colmenas/<id>/` la copia de solo lectura del vault de las colmenas que tu persona declaró en `## colmenas` (columna `colmena`), o solo de esa. Borra la de la que ya no eres miembro o que ya no está declarada. La carpeta queda fuera de git. Si el entorno ya pone la copia, no se baja |
+| `colmena bajar [<colmena>]` | Baja a `.claude/colmenas/<id>/` la copia de solo lectura del vault de las colmenas que tu persona declaró en `## colmenas` (columna `colmena`), o solo de esa. Borra la de la que ya no eres miembro o que ya no está declarada. La carpeta queda fuera de git. Si el entorno ya pone la copia (un enlace, o una carpeta con la marca `.entorno`), no se baja ni se borra |
 
 `<sala>` es su id o su nombre exacto; `<colmena>`, igual. El texto de `mandar` va en un heredoc con comillas simples,
 para que la terminal no lo interprete:

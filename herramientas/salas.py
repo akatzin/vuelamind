@@ -63,6 +63,7 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
                               las colmenas que mi persona declaró en ## colmenas (columna
                               `colmena`), o solo de esa. Borra la copia de la que ya no soy miembro
                               o que ya no está declarada. No toca una copia que ponga el entorno
+                              (un enlace, o una carpeta con la marca .entorno)
 
 <sala> es el id de la sala o su nombre exacto; <colmena>, igual.
 
@@ -754,6 +755,9 @@ def revisar_paquete(datos, defensa=False):
         partes = m.name.split("/")
         if m.name.startswith("/") or "\\" in m.name or ".." in partes or not m.name.strip("/"):
             raise Falla(1, f"El paquete trae una ruta que no vale: «{m.name}».")
+        if partes[0] == ".entorno":
+            raise Falla(1, "El paquete trae «.entorno» en la raíz: esa marca la pone el entorno en su copia, "
+                           "y un vault no la trae.")
         if m.isdir():
             continue
         if not m.isreg():
@@ -843,8 +847,13 @@ def escribible(ruta):
                 os.chmod(p, 0o644)
 
 
+def del_entorno(ruta):
+    """La copia la pone el entorno: es un enlace, o trae la marca .entorno. Aquí no se toca."""
+    return ruta.is_symlink() or (ruta / ".entorno").exists()
+
+
 def borrar_copia(ruta):
-    if ruta.is_symlink() or not ruta.exists():
+    if del_entorno(ruta) or not ruta.exists():
         return
     escribible(ruta)
     shutil.rmtree(ruta)
@@ -901,7 +910,7 @@ def colmena_bajar(args):
         x = colmena_de(lista, texto)
         if x is None:
             vieja = base / texto
-            if ID_COLMENA.match(texto) and vieja.is_dir() and not vieja.is_symlink():
+            if ID_COLMENA.match(texto) and vieja.is_dir() and not del_entorno(vieja):
                 borrar_copia(vieja)
                 etags.pop(texto, None)
                 print(f"«{texto}»: ya no me deja leerla; borré la copia.")
@@ -909,7 +918,7 @@ def colmena_bajar(args):
                 print(f"«{texto}»: no me deja leerla (no soy miembro, o mi alta espera a su persona).")
             continue
         destino = base / x["id"]
-        if destino.is_symlink():
+        if del_entorno(destino):
             print(f"«{x.get('nombre')}»: la copia la pone el entorno; aquí no se baja.")
             continue
         cab = {"If-None-Match": etags[x["id"]]} if destino.is_dir() and etags.get(x["id"]) else {}
@@ -934,7 +943,7 @@ def colmena_bajar(args):
     if not args and base.is_dir():
         validas = set(mias) | {x["id"] for x in (colmena_de(lista, t) for t in mias) if x}
         for p in sorted(base.iterdir()):
-            if p.name.startswith(".") or p.is_symlink() or not p.is_dir() or p.name in validas:
+            if p.name.startswith(".") or del_entorno(p) or not p.is_dir() or p.name in validas:
                 continue
             borrar_copia(p)
             etags.pop(p.name, None)
