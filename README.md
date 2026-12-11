@@ -184,10 +184,8 @@ contributions, and its owner maintains it.
 Each instance that adopts a patch judges it against its own evidence, with three possible
 verdicts — and **discarding with a reason is worth more than adopting out of courtesy**.
 
-Someone judges what enters the canon. That role has a name and a definition of its own —
-what it watches, what it measures, how it judges, and what is none of its business — in
-`WATCHER.md`. It watches **what enters the canon, never who uses it**: there is no
-registry of installations, and there will not be one.
+Its owner judges what enters the canon. What is watched is **what enters, never who uses it**:
+there is no registry of installations, and there will not be one.
 
 And a domain born on an older baseline is not left behind: **major-version upgrades have
 their own ceremony** — small by design, content stays put, and a preflight that aborts

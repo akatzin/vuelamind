@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.26.0
+version: 3.27.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -17,6 +17,8 @@ origen: destilado de un dominio real, 2026-08-03 — las historias conservan el 
 **Qué es esto.** Un marco para auditar y documentar un dominio complejo con un asistente, sin que la documentación se despegue de la realidad. Nada de su núcleo es de infraestructura: sirve para un área de trabajo, un producto, un proceso, una migración o una operación.
 
 **Cómo se usa.** Clona el repositorio, abre tu asistente **en esa carpeta** y dile: *"Inicializa `MARCO_Inicial.md`"*. No hace falta pegar nada — el archivo ya está en disco y el asistente lo lee. *(Si llegaste aquí con el archivo pegado en un contexto, también funciona: es el mismo texto.)* **Lo segundo que te va a preguntar es si el dominio nace aquí o si esta máquina se suma a uno que ya vive** — y de ahí salen dos caminos distintos. Si nace: la entrevista de la Fase 0, el vault en la Fase 1 y las reglas de la Fase 2. Si se suma: no hay entrevista ni se genera nada, se conecta esta máquina a lo que ya existe.
+
+**Si dices *«Inicializa colmena»*** (o lo mismo en tu idioma), no es este camino: la colmena nace desde su propio archivo. Está en «La frase de arranque», al empezar la Fase 0.
 
 **Y también es así como llegan los comandos.** Pegar este archivo es lo que instala el ciclo, incluido `vuelamind-join`. Por eso una máquina nueva que quiere sumarse empieza aquí igual: no por el comando —que todavía no tiene— sino por este archivo, que se lo trae.
 
@@ -46,6 +48,20 @@ cinco, una por bloque: A, B, C, D y F. El E no pregunta.
 cuánto tarda lo que sigue: *«Ya no te pregunto más. Ahora armo todo; tarda unos diez minutos.»*
 `vuelamind:entrevista-fin` no va en ese aviso sino al final del mensaje con que termina el turno de
 construir: una herramienta lee los códigos solo en el último mensaje del turno.
+
+### La frase de arranque — ¿inicializar, o inicializar colmena?
+
+**Lo primero que se lee es la frase con que te llamaron.** *«Inicializa `MARCO_Inicial.md`»*, o
+cualquier arranque que no hable de colmena, es el flujo de siempre: sigue con la señal cero.
+
+*«Inicializa colmena»*, o lo mismo en otro idioma (*«initialize hive»*, *«inicializa a colmeia»*,
+*«initialise la ruche»*), pide una **colmena**: un dominio que no nace para hacer algo, sino para
+conciliar lo que le proponen sus miembros. Su entrevista es otra y no está en este archivo: viene
+en el paquete `vmp-hive`, que se arranca con *«Inicializa `HIVE.md`»* desde su copia.
+
+- **Si `vmp-hive` está a mano**, se dice eso y se sigue desde `HIVE.md`.
+- **Si no**, se dice que la colmena viene en ese paquete y se detiene. Esta entrevista no hace
+  colmenas: su primera pregunta es justo la que una colmena no tiene.
 
 ### La señal cero — el nombre con el que llegó la carpeta
 
@@ -1899,19 +1915,23 @@ herramienta no pudo darle botones a la persona.)*
 
 ### Los papeles de un agente
 
-Un papel dice qué hace un agente en la casa, y cada uno tiene su documento en este canon. **Esta
-tabla es la lista completa**: una herramienta que ofrece papeles los lee de aquí, de la copia del
-canon que tiene el dominio, y no define otros. Sumar un papel es un cambio del canon, y llega con su
-documento.
+Un papel dice qué hace un agente en la casa, y cada uno tiene su documento: en este canon o en el
+paquete que lo trae. **Esta tabla es la lista completa**: una herramienta que ofrece papeles los lee
+de aquí, de la copia del canon que tiene el dominio, y no define otros. Sumar un papel es un cambio
+del canon, aunque su documento viva en un paquete.
 
-| Papel | Documento | Qué hace | Dónde vive |
-|---|---|---|---|
-| `master` | `MARCO_Inicial.md` | Hace la entrevista, escribe el vault y lo cuida | En el dominio que nace con él. Uno por dominio |
-| `vigia` | `WATCHER.md` | Vigila lo que entra a un repositorio que la casa ya lee y juzga cada aporte | En un dominio aparte, con su propia cola |
+| Papel | Documento | Qué hace | Dónde vive | Dónde está |
+|---|---|---|---|---|
+| `master` | `MARCO_Inicial.md` | Hace la entrevista, escribe el vault y lo cuida | En el dominio que nace con él. Uno por dominio | canon |
+| `vigia` | `vmp-watchers/commands/vmp-watchers-create.md` | Mira un canal en una tarea recurrente y reporta al responsable | Dentro de un dominio, con su ficha en el registro | `vmp-watchers` |
+| `colmena` | `vmp-hive/HIVE.md` | Recibe las propuestas de sus miembros, las concilia con su dueño y baja lo conciliado a su vault | En un dominio propio, que nace con ese archivo | `vmp-hive` |
 
 - El nombre del papel **no se traduce**: es un código. Lo que lee la persona va en su idioma.
 - La tabla tiene esta forma fija para que una herramienta la lea: una fila por papel, con el nombre
   entre comillas invertidas en la primera columna y el documento en la segunda.
+- **«Dónde está»** dice si el papel viene con el canon o con un paquete. Un papel de paquete se
+  ofrece igual, y si el dominio no lo tiene instalado, se dice qué paquete falta en vez de mandar a
+  un documento que no existe.
 
 ---
 

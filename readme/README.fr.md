@@ -149,10 +149,8 @@ contributions, et c'est son propriétaire qui l'entretient.
 Chaque instance qui adopte un correctif le juge à l'aune de ses propres preuves, avec trois
 verdicts possibles — et **écarter avec une raison vaut mieux qu'adopter par politesse**.
 
-Quelqu'un juge ce qui entre dans le canon. Ce rôle a un nom et une définition à lui —ce qu'il
-surveille, ce qu'il mesure, comment il juge et ce qui ne le regarde pas— dans `WATCHER.md`. Il
-surveille **ce qui entre dans le canon, jamais qui l'utilise** : il n'y a pas de registre des
-installations, et il n'y en aura pas.
+Ce qui entre dans le canon, c'est son propriétaire qui en juge. On surveille **ce qui entre,
+jamais qui l'utilise** : il n'y a pas de registre des installations, et il n'y en aura pas.
 
 Et un domaine né sur une ligne de base plus ancienne n'est pas laissé en arrière : **les montées
 de version majeure ont leur propre cérémonie** — petite par conception, le contenu reste en
