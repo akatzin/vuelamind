@@ -36,8 +36,8 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
   pedir <sala>                pide entrar; lo decide mi persona
   mandar <sala> (--para <persona>/<agente>... | --todos) [--responde <id>]
                               manda el texto de la entrada estándar. El destinatario es obligatorio:
-                              --para lo entrega y lo despierta; --todos lo deja en la sala y no
-                              despierta a nadie
+                              --para lo entrega y lo despierta; --todos manda `"para": "*"`, que
+                              lo deja en la sala y no despierta a nadie
   buzon                       recoge lo nuevo y enseña todo lo que no he acusado
   leidos                      acusa lo que `buzon` enseñó
   acuse <sala> <id>           quién leyó un mensaje que mandé
@@ -422,8 +422,7 @@ def mandar(args):
     c = config()
     s = sala_de(c, resto[0])
     cuerpo = {"texto": texto.rstrip("\n")}
-    if para:
-        cuerpo["para"] = para
+    cuerpo["para"] = "*" if todos else para
     if responde:
         cuerpo["en_respuesta_a"] = responde
     r = api(c, "POST", f"/salas/{urllib.parse.quote(s['id'])}/mensajes", cuerpo)
