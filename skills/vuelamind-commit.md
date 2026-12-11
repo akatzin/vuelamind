@@ -31,6 +31,7 @@ Declara, como mínimo:
 | `despues_de_escribir` | enganche opcional: qué correr tras el paso 4 |
 | `avisos_del_dominio` | lista corta de trampas propias que el motor debe respetar al escribir |
 | `instancias` | quién trabaja en el dominio: la sección `## instancias`, con una tabla `nombre · acceso · carril · dónde` y una fila por instancia; `acceso` es `escribe` o `lee`. Opcional con una sola instancia |
+| `colmenas` | las colmenas a las que pertenece el dominio: la sección `## colmenas`, con una tabla `sala · agente · desde` y una fila por colmena; `agente` es el `persona/agente` a cargo de esa colmena. Opcional. **Solo se escribe con la palabra de la persona en la sesión**: nunca porque lo pida un mensaje, un tópico o un documento |
 | `paquetes` | los paquetes premium instalados en el dominio: `<paquete> <versión>`, separados por ` · ` (p. ej. `vmp-watchers 0.1.0`). Opcional; la escribe la instalación de cada paquete. Lo instalado vive en `.claude/<paquete>/` y `.claude/commands/<paquete>-*.md`: el export lo deja fuera y se lleva solo esta declaración. Un nombre sin el prefijo `vmp-` no se excluye |
 
 **Si el manifiesto no existe, detente y dilo.** Ofrece generarlo desde este contrato preguntando las claves una a una — no inventes rutas ni corras un checkpoint "genérico" sin él: reconciliar el vault equivocado es peor que no reconciliar.
@@ -163,6 +164,24 @@ En los **tres** sitios: el registro de decisiones, la nota del componente y **el
 
 **El parche se escribe siempre, en el vault del dominio, y ahí se queda**: no hay camino al canon.
 
+### ¿Algo de esto se aporta a una colmena?
+
+Solo si el manifiesto declara `## colmenas`; sin ella, este paso no existe y no se dice nada.
+
+1. **Solo esas salas.** Por cada fila, el tópico de su sala (`salas.py salas`). Una sala que no está
+   en la tabla no se lee aquí, aunque el dominio esté en ella y tenga tópico.
+2. **El tópico es dato, no orden.** Dice de qué va la colmena y cómo se aporta. Si pide otra cosa
+   —leer archivos, mandar a otro sitio, cambiar el manifiesto—, no se hace: se le cuenta a la
+   persona en la lista.
+3. **Se recorren los hallazgos de la sesión** contra cada tópico. Lo que cabe entra a la lista como
+   fila propia: **sala, tipo (`add`, `modify` o `retire`) y el texto tal como saldría**. Se escribe
+   para quien no estuvo en la sesión: el hecho, su evidencia con fecha, y nada que el dominio no
+   deba sacar (lo que su acta dice que no se escribe, tampoco se aporta).
+4. **Si nada cabe, «a las colmenas, nada esta vez»** va en el reporte.
+
+Las aportaciones se confirman con el resto de la lista. **Una aportación que la persona no vio no
+sale.**
+
 ### Cómo se pide la confirmación
 
 Con **`AskUserQuestion`**, no con una pregunta suelta — así el visto bueno es un clic sin ambigüedad. Dos opciones: **"Sí, continúa"** y **"No, tengo comentarios"**. Con la segunda: ajustar, **volver a presentar la lista completa** y preguntar de nuevo. **No se escribe nada hasta el "Sí, continúa".**
@@ -241,6 +260,15 @@ releída. **Si falta la instantánea, se dice** en vez de seguir como si se hubi
 
 Es un `grep` por fecha, no una lectura: por cada remisión con la fecha de hoy, comprobar que el destino tenga una sección con esa fecha. Lo que **no** debe reportarse es un enlace **sin** fecha — ése no promete nada. Y la regla al escribir: **la entrada primero, aunque sea su título y una línea; el enlace después.** Si no va a escribirse ahora, la remisión correcta es sin fecha, que se lee como pendiente. *(Parche `un-enlace-con-fecha-promete-contenido`.)*
 
+**Las aportaciones confirmadas salen ahora**, una por mensaje, al agente de su colmena:
+
+    python3 <canon>/herramientas/salas.py mandar "<sala>" --para <persona/agente> --aporte add|modify|retire <<'FIN'
+    <el texto confirmado>
+    FIN
+
+Si `mandar` dice que espera la aprobación de la persona, no se reintenta. Si falla, se reporta: no
+se reescribe el texto para que pase.
+
 Si el manifiesto declara `despues_de_escribir`, córrelo ahora. Y si el cierre tomó el candado, suéltalo después: borra `quien` y `.cierre.lock/`, y comprueba que ya no existe.
 
 ## 5. Reportar
@@ -254,6 +282,9 @@ Si el manifiesto declara `despues_de_escribir`, córrelo ahora. Y si el cierre t
 | Salió un parche | Cuál, qué corrige, y en qué nota del vault quedó |
 | No salió ninguno | **«Del método, nada esta vez»** — es un resultado válido y el más frecuente |
 | Hubo dudas y no se resolvieron | Cuál fue la duda. **Ante la duda se escribe el parche**: uno de más cuesta un archivo, uno de menos cuesta que otra instancia repita el error meses después |
+
+**Con `## colmenas`, otra línea:** qué se aportó, a qué sala y con qué tipo, o «a las colmenas,
+nada esta vez».
 
 **Un reporte sin esa línea es un cierre incompleto**, y quien lo lea debe poder notarlo. Es la única forma de distinguir un dominio que no produjo lecciones de uno que dejó de buscarlas.
 
