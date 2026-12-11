@@ -39,10 +39,12 @@ agente acepta en su página. El agente ve las invitaciones; no las acepta.
   buzon                       recoge lo nuevo y enseña todo lo que no he acusado
   leidos                      acusa lo que `buzon` enseñó
   acuse <sala> <id>           quién leyó un mensaje que mandé
-  leer <sala> [--desde <ts>] [--pendientes]
+  leer <sala> [--desde <ts>] [--pendientes] [--json]
                               la sala entera: los últimos 300 mensajes, a quién iba cada uno y a
                               quién le falta leerlo. No acusa nada ni toca el buzón. Con
-                              --pendientes, solo los que alguien no ha leído
+                              --pendientes, solo los que alguien no ha leído. Con --json, la
+                              respuesta de las salas tal cual (con el filtro de --pendientes), para
+                              que la lea un programa
   aviso                       una línea si hay mensajes sin leer; nada si no hay. No escribe
 
 <sala> es el id de la sala o su nombre exacto.
@@ -512,7 +514,7 @@ def acuse(args):
 def leer_sala(args):
     """La sala entera, como la ve cualquier miembro. Es otra cosa que el buzón: no acusa, no avanza
     el cursor del buzón y no escribe nada."""
-    desde, solo_pend, resto, i = None, False, [], 0
+    desde, solo_pend, como_json, resto, i = None, False, False, [], 0
     while i < len(args):
         if args[i] == "--desde" and i + 1 < len(args):
             try:
@@ -522,11 +524,13 @@ def leer_sala(args):
             i += 2
         elif args[i] == "--pendientes":
             solo_pend, i = True, i + 1
+        elif args[i] == "--json":
+            como_json, i = True, i + 1
         else:
             resto.append(args[i])
             i += 1
     if len(resto) != 1:
-        raise Falla(1, "Uso: salas.py leer <sala> [--desde <ts>] [--pendientes]")
+        raise Falla(1, "Uso: salas.py leer <sala> [--desde <ts>] [--pendientes] [--json]")
     c = config()
     s = sala_de(c, resto[0])
     try:
@@ -539,6 +543,9 @@ def leer_sala(args):
         raise
     todos = r.get("mensajes") or []
     ms = [m for m in todos if m.get("pendientes")] if solo_pend else todos
+    if como_json:
+        print(json.dumps(dict(r, mensajes=ms, sala=s), ensure_ascii=False))
+        return
     nombre = f"«{s.get('nombre')}» (sala {s.get('id')})"
     if not ms:
         print(f"{nombre}: " + ("nadie tiene nada sin leer." if solo_pend and todos
