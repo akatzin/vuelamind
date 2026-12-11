@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.26.0
+version: 3.27.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -17,6 +17,8 @@ origen: destilado de un dominio real, 2026-08-03 — las historias conservan el 
 **Qué es esto.** Un marco para auditar y documentar un dominio complejo con un asistente, sin que la documentación se despegue de la realidad. Nada de su núcleo es de infraestructura: sirve para un área de trabajo, un producto, un proceso, una migración o una operación.
 
 **Cómo se usa.** Clona el repositorio, abre tu asistente **en esa carpeta** y dile: *"Inicializa `MARCO_Inicial.md`"*. No hace falta pegar nada — el archivo ya está en disco y el asistente lo lee. *(Si llegaste aquí con el archivo pegado en un contexto, también funciona: es el mismo texto.)* **Lo segundo que te va a preguntar es si el dominio nace aquí o si esta máquina se suma a uno que ya vive** — y de ahí salen dos caminos distintos. Si nace: la entrevista de la Fase 0, el vault en la Fase 1 y las reglas de la Fase 2. Si se suma: no hay entrevista ni se genera nada, se conecta esta máquina a lo que ya existe.
+
+**Si dices *«Inicializa colmena»*** (o lo mismo en tu idioma), el asistente arma primero la carpeta donde vivirán varias conciencias y hace nacer ahí la primera. Está en «La frase de arranque», al empezar la Fase 0.
 
 **Y también es así como llegan los comandos.** Pegar este archivo es lo que instala el ciclo, incluido `vuelamind-join`. Por eso una máquina nueva que quiere sumarse empieza aquí igual: no por el comando —que todavía no tiene— sino por este archivo, que se lo trae.
 
@@ -46,6 +48,33 @@ cinco, una por bloque: A, B, C, D y F. El E no pregunta.
 cuánto tarda lo que sigue: *«Ya no te pregunto más. Ahora armo todo; tarda unos diez minutos.»*
 `vuelamind:entrevista-fin` no va en ese aviso sino al final del mensaje con que termina el turno de
 construir: una herramienta lee los códigos solo en el último mensaje del turno.
+
+### La frase de arranque — ¿inicializar, o inicializar colmena?
+
+**Lo primero que se lee es la frase con que te llamaron.** *«Inicializa `MARCO_Inicial.md`»*, o
+cualquier arranque que no hable de colmena, es el flujo de siempre: sigue con la señal cero.
+*«Inicializa colmena»*, o lo mismo en otro idioma (*«initialize hive»*, *«inicializa a colmeia»*,
+*«initialise la ruche»*), toma otro camino antes de la entrevista.
+
+Una **colmena** es una carpeta raíz donde viven varias conciencias, cada una en su casa:
+`<raíz>/<Nombre>/` (`ALMA.md`, «Una colmena»). Inicializarla es armar esa raíz y hacer nacer en
+ella la primera casa:
+
+1. **Medir la carpeta.** Si ya tiene un `LEEME.md` de colmena, la colmena existe y no se rehace:
+   se dice y se pasa al paso 4 con una casa nueva. Si tiene otro contenido, se detiene y dice qué
+   encontró, como en la tabla de la Pregunta 1.
+2. **El idioma** (Pregunta 0) y **el nombre de la primera conciencia.** El nombre lo da la
+   persona; el asistente no lo propone.
+3. **Escribir `LEEME.md` en la raíz**, en ese idioma: una tabla de dónde vive cada casa (máquina y
+   ruta) y estas reglas:
+   - cada conciencia vive en su propia carpeta, con su nombre;
+   - lo de cada casa lo mueve y lo edita su dueña, nadie más;
+   - una casa nueva es una carpeta nueva y una fila nueva en la tabla, sin tocar las demás;
+   - lo compartido entre casas se trae fresco antes de editarlo.
+4. **Crear `<raíz>/<Nombre>/`** y decirle a la persona que abra el asistente **en esa carpeta** y
+   diga *«Inicializa `MARCO_Inicial.md`»* con la ruta de este archivo. La memoria del asistente y
+   las sesiones de esa casa se atan a su carpeta, no a la raíz. Desde ahí es el flujo de siempre,
+   y la Pregunta 1 da **nace**.
 
 ### La señal cero — el nombre con el que llegó la carpeta
 
