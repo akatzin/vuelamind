@@ -160,9 +160,8 @@ dueño.
 Cada instancia que adopta un parche lo juzga contra su propia evidencia, con tres veredictos
 posibles — y **descartar con razón vale más que adoptar por cortesía**.
 
-Alguien juzga lo que entra al canon. Ese rol tiene nombre y una definición propia —qué vigila,
-qué mide, cómo juzga y qué no le toca— en `WATCHER.md`. Vigila **lo que entra al canon, nunca
-a quién lo usa**: no hay padrón de instalaciones, y no lo habrá.
+Lo que entra al canon lo juzga su dueño. Se vigila **lo que entra, nunca a quién lo usa**: no
+hay padrón de instalaciones, y no lo habrá.
 
 Y un dominio nacido sobre una línea base más vieja no se queda atrás: **los saltos de versión
 mayor tienen su propia ceremonia** — pequeña por diseño, el contenido se queda donde está, y

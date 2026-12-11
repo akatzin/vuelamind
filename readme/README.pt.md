@@ -147,9 +147,8 @@ no domínio que as aprendeu**: o cânone não aceita contribuições, e quem o m
 Cada instância que adota um patch o julga contra a sua própria evidência, com três veredictos
 possíveis — e **descartar com razão vale mais do que adotar por cortesia**.
 
-Alguém julga o que entra no cânone. Esse papel tem nome e uma definição própria —o que vigia,
-o que mede, como julga e o que não é da sua conta— em `WATCHER.md`. Ele vigia **o que entra no
-cânone, nunca quem o usa**: não há registro de instalações, e não haverá.
+O que entra no canon é julgado pelo seu dono. Vigia-se **o que entra, nunca quem o usa**: não
+há registro de instalações, e não haverá.
 
 E um domínio nascido sobre uma linha de base mais antiga não fica para trás: **os upgrades de
 versão maior têm cerimônia própria** — pequena por design, o conteúdo fica onde está, e um

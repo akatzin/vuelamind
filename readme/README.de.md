@@ -130,7 +130,7 @@ Die Methode lernt durch **Patches**: Lektionen mit echtem Fall, Datum und Prüfw
 
 Jede Instanz, die einen Patch übernimmt, beurteilt ihn anhand ihrer eigenen Belege, mit drei möglichen Urteilen — und **mit Begründung verwerfen ist mehr wert als aus Höflichkeit übernehmen**.
 
-Jemand beurteilt, was in den Kanon eingeht. Diese Rolle hat einen Namen und eine eigene Definition — was sie beobachtet, was sie misst, wie sie urteilt und was sie nichts angeht — in `WATCHER.md`. Sie beobachtet, **was in den Kanon eingeht, nie, wer ihn benutzt**: Es gibt kein Register der Installationen, und es wird keines geben.
+Was in den Kanon eingeht, beurteilt sein Eigentümer. Beobachtet wird, **was eingeht, nie wer ihn nutzt**: Es gibt kein Register der Installationen, und es wird keines geben.
 
 Und eine Domäne, die auf einem älteren Stand geboren wurde, bleibt nicht zurück: **Upgrades auf eine neue Hauptversion haben ihre eigene Zeremonie** — mit Absicht klein, die Inhalte bleiben, wo sie sind, und ein Preflight, der lieber abbricht, als etwas kaputtzumachen. Die stabilen Anweisungen stehen in `UPGRADE.md`; die Patches des Alltags laufen nie darüber.
 
