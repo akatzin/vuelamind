@@ -52,6 +52,7 @@ En el destino, solo el primer nivel se corrige sin discusión. Los otros dos se 
 | Cualquier otro clon público que no sea del dominio | de dónde se vuelve a clonar |
 | `.git/worktrees/` de cualquier repositorio: son copias de trabajo de esta máquina | que se excluyeron; en el destino, `git worktree prune` |
 | Los archivos de cada paquete que declara `paquetes`: `.claude/<paquete>/` y `.claude/commands/<paquete>-*.md` del proyecto | su nombre y su versión, en `paquetes` del frontmatter, con las rutas que se dejaron fuera. Del otro lado se reinstala con licencia. Un nombre sin el prefijo `vmp-` no se excluye: va a `desviaciones` como `regla` |
+| `.claude/colmenas/`: la copia de solo lectura del vault de cada colmena. Es de la colmena, no del dominio | que se excluyó; del otro lado se vuelve a bajar |
 | Cachés y basura de sistema: `__pycache__/`, `.stversions/`, `.trash/`, `.DS_Store`, las instantáneas del vault | que se excluyeron |
 
 **Una carpeta `.claude/vmp-*/` que `paquetes` no declara se le pregunta a la persona en el paso 6**: puede
