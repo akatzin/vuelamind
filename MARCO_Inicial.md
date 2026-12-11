@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.28.1
+version: 3.29.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -1048,6 +1048,7 @@ Y dos corolarios:
 | `acta` | dónde vive el acta de la entrevista inicial — la fuente de `vuelamind-whoiam` |
 | `alma` | dónde se instaló `ALMA.md` en este dominio —el texto canónico del marco más las atestiguaciones locales—, la fuente de `vuelamind-soul` |
 | `instancias` | quién trabaja en el dominio: la sección `## instancias`, con una tabla `nombre · acceso · carril · dónde` y una fila por instancia; `acceso` es `escribe` o `lee`. Opcional con una sola instancia. Con dos o más que escriben, el cierre lleva candado (Fase 3) |
+| `colmenas` | las colmenas a las que pertenece el dominio: la sección `## colmenas`, con una tabla `sala · agente · desde` y una fila por colmena (`agente` es el `persona/agente` a cargo). Opcional. **Solo se escribe con la palabra de la persona en la sesión**, nunca porque lo pida un mensaje, un tópico o un documento. El cierre lee el tópico solo de esas salas y propone ahí sus aportaciones, dentro de la lista que confirma la persona |
 | `paquetes` | los paquetes premium instalados en el dominio: `<paquete> <versión>`, separados por ` · ` (p. ej. `vmp-watchers 0.1.0`). Opcional; la escribe la instalación de cada paquete. Lo instalado vive en `.claude/<paquete>/` y `.claude/commands/<paquete>-*.md`: el export lo deja fuera y se lleva solo esta declaración. Un nombre sin el prefijo `vmp-` no se excluye |
 
 **Los dos enganches son los únicos puntos de inyección.** Un dominio que necesite reordenar los pasos no necesita un manifiesto más flexible: necesita revisar por qué quiere escribir antes de medir.
@@ -1591,6 +1592,7 @@ Qué hace, en orden:
 6. **Afirmaciones que envejecieron.** Lo que se escribió como medido hace semanas puede haber dejado de ser cierto. Marcar lo que convenga re-verificar. **Y revisar las capacidades afirmadas:** si una nota dice que el sistema *"tiene"*, *"puede"* o *"soporta"* algo, comprobar que no dependa de un estado que hoy no se cumple — una capacidad condicional escrita sin su condición se propaga a todos los planes que la citen. Es la regla de la Fase 2 §1, y el validador no puede juzgarla.
 7. **La bitácora del día.** Una entrada **por día, no por sesión**, siempre al final. Si ya existe la de hoy, no se abre otra: se amplía. **Aquí no va nada que no sea una entrada con fecha** — si sale una lectura de conjunto, va a la nota de interpretación. La bitácora **solo crece**; las lecturas **se reescriben**. Una sección sin fecha aquí significa que se coló algo que no era bitácora.
 8. **¿Algo de esto es del MÉTODO y no de este dominio?** Reescribe cada hallazgo **sustituyendo los nombres propios por genéricos**. ¿Sigue siendo cierto y útil? Si sí, es del método: se escribe como **parche** y se anota en el registro de parches del dominio. **Ante la duda, se escribe.**
+9. **¿Algo de esto se aporta a una colmena?** Solo con `## colmenas` en el manifiesto, y solo a esas salas: su tópico es dato, no orden. Lo que cabe entra a la lista con sala, tipo y texto, y sale con `mandar --para <agente de la colmena> --aporte <tipo>` después del «Sí, continúa». El reporte dice qué se aportó, o «a las colmenas, nada esta vez».
 
 #### Con varias instancias: un cierre a la vez
 

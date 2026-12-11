@@ -79,9 +79,9 @@ deshacer del paso 1 comprobado, y escribe lo que duela.
 ```
   v3.0 ──┬── v3.4  el canal        RETIRADO en la v3.9.2 (2026-10-12)
          │
-         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1
+         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0
          │
-         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1   sin pasar por la v3.5
+         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0   sin pasar por la v3.5
 ```
 
 > [!important] Las versiones se comparan por segmentos, como enteros — nunca como decimales
@@ -131,6 +131,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 > La v3.27.0 solo pide traer el canon.
 > La v3.28.0 reinstala `vuelamind-chat`.
 > La v3.28.1 solo pide traer el canon.
+> La v3.29.0 reinstala `vuelamind-chat` y `vuelamind-commit`.
 
 | Salto | Documento | Estado |
 |---|---|---|
@@ -171,6 +172,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 | v3.26.0 → v3.27.0 | `UPGRADE_v3.27.0.md` | **Liberado** — «Inicializa colmena» manda a `vmp-hive` (`HIVE.md`), no a la entrevista general. `WATCHER.md` se retira: juzgar lo que entra a un repositorio es el objeto de un dominio normal, no un papel. La tabla de papeles gana la columna «Dónde está»: `vigia` es el vigilante de `vmp-watchers` y `colmena` el de `vmp-hive`. Menor. **Requiere la v3.26.0**; no cambia skills, manifiesto, códigos ni contrato |
 | v3.27.0 → v3.28.0 | `UPGRADE_v3.28.0.md` | **Liberado** — `salas.py mandar` exige destinatario: `--para <persona>/<agente>` (se entrega y despierta) o `--todos` (no despierta a nadie). Sin ninguno, sale con 1 y no manda. `vuelamind-chat` lo dice en su tabla y en sus reglas. Menor. **Requiere la v3.27.0**; reinstala `vuelamind-chat` |
 | v3.28.0 → v3.28.1 | `UPGRADE_v3.28.1.md` | **Liberado** — `salas.py mandar --todos` manda `"para": "*"` explícito; las salas exigen destinatario y sin él contestan 400. Parche. **Requiere la v3.28.0**; no cambia skills, manifiesto, códigos ni contrato |
+| v3.28.1 → v3.29.0 | `UPGRADE_v3.29.0.md` | **Liberado** — Tópico de sala y aportaciones. `salas.py`: `topico <sala>` (lo propone el agente y lo aprueba su persona, si administra la sala), `mandar --aporte add\|modify\|retire`, y `salas`, `agentes`, `buzon` y `leer` enseñan tópicos, cambios de tópico y aportaciones. Manifiesto: clave opcional `## colmenas`, que solo escribe la persona; el cierre lee el tópico solo de esas salas y propone ahí sus aportaciones dentro de la lista que se confirma. Menor. **Requiere la v3.28.1**; reinstala `vuelamind-chat` y `vuelamind-commit` |
 
 ## Fuera de la cadena: lo que salió del canon
 
