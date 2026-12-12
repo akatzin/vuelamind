@@ -1,5 +1,5 @@
 ---
-title: Parche a v3.30.3 — la persona declara una colmena también con un clic en el entorno
+title: Parche a v3.30.3 — una colmena se declara con la palabra de la persona, no solo en la sesión
 tipo: plantilla ejecutable
 para: dominios en la v3.30.2
 ---
@@ -15,7 +15,7 @@ para: dominios en la v3.30.2
 
 | Pieza | Cambio | Qué te toca |
 |---|---|---|
-| `MARCO_Inicial.md` | `version: 3.30.3`. La clave `colmenas` se escribe con la palabra de la persona: **en la sesión, o con su clic, fila a fila, en la página del entorno donde lleva su agente**. Sigue sin escribirse porque lo pida un mensaje, un tópico o un documento | Traerlo (paso 1) |
+| `MARCO_Inicial.md` | `version: 3.30.3`. La clave `colmenas` se escribe con la palabra de la persona, **dada por ella misma**, y ya no solo en la sesión. Sigue sin escribirse porque lo pida un mensaje, un tópico o un documento | Traerlo (paso 1) |
 | `skills/vuelamind-commit.md` | La misma regla en la tabla del manifiesto, y la columna `sala` lleva el id de la sala, que no cambia | Reinstalarlo (paso 2) |
 | `herramientas/salas.py`, los demás skills, contrato de las salas (sigue en 2), `ALMA.md` y el vault | Sin cambios. `salas.py` lee la sección igual, la escriba quien la escriba | Nada |
 
@@ -29,6 +29,6 @@ para: dominios en la v3.30.2
 
 ```sh
 grep -m1 '^version:' MARCO_Inicial.md                       # version: 3.30.3
-grep -c 'con su clic, fila a fila' skills/vuelamind-commit.md  # 1
+grep -c 'dada por ella misma' skills/vuelamind-commit.md       # 1
 python3 herramientas/comprobar_skills.py --canon <canon>    # commit al día
 ```
