@@ -79,9 +79,9 @@ deshacer del paso 1 comprobado, y escribe lo que duela.
 ```
   v3.0 ──┬── v3.4  el canal        RETIRADO en la v3.9.2 (2026-10-12)
          │
-         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2
+         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3
          │
-         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2   sin pasar por la v3.5
+         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3   sin pasar por la v3.5
 ```
 
 > [!important] Las versiones se comparan por segmentos, como enteros — nunca como decimales
@@ -135,6 +135,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 > La v3.30.0 reinstala `vuelamind-chat`, `vuelamind-commit` y `vuelamind-export`.
 > La v3.30.1 solo pide traer el canon.
 > La v3.30.2 reinstala `vuelamind-chat`.
+> La v3.30.3 reinstala `vuelamind-commit`.
 
 | Salto | Documento | Estado |
 |---|---|---|
@@ -179,6 +180,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 | v3.29.0 → v3.30.0 | `UPGRADE_v3.30.0.md` | **Liberado** — El vault de una colmena, de lectura para sus miembros. `salas.py`: `colmenas`, `colmena publicar <archivo>` (sube el paquete que arma la colmena; la primera vez y cada miembro nuevo los aprueba la persona) y `colmena bajar [<colmena>]` (copia de solo lectura en `.claude/colmenas/<id>/`, fuera de git, solo de lo declarado). `## colmenas` gana la columna `colmena`. El export deja fuera `.claude/colmenas/`. Menor. **Requiere la v3.29.0**; reinstala `vuelamind-chat`, `vuelamind-commit` y `vuelamind-export` |
 | v3.30.0 → v3.30.1 | `UPGRADE_v3.30.1.md` | **Liberado** — El tope de una colmena lo ponen las salas. `colmena publicar` ya no lo revisa en local: si no cabe, las salas lo dicen con su tope. `colmena bajar` no abre un paquete de más de 1 GB descomprimido o 100 000 archivos, como defensa. Parche. **Requiere la v3.30.0**; solo pide traer el canon |
 | v3.30.1 → v3.30.2 | `UPGRADE_v3.30.2.md` | **Liberado** — La copia de una colmena que pone el entorno lleva la marca `.entorno`: `colmena bajar` no la baja ni la borra, igual que a un enlace. Un paquete con `.entorno` en la raíz se rechaza, al publicar y al bajar. Parche. **Requiere la v3.30.1**; reinstala `vuelamind-chat` |
+| v3.30.2 → v3.30.3 | `UPGRADE_v3.30.3.md` | **Liberado** — `## colmenas` del manifiesto se escribe con la palabra de la persona: en la sesión, o con su clic, fila a fila, en la página del entorno donde lleva su agente. La columna `sala` lleva el id. Parche. **Requiere la v3.30.2**; reinstala `vuelamind-commit` |
 
 ## Fuera de la cadena: lo que salió del canon
 
