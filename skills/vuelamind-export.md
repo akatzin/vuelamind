@@ -1,10 +1,12 @@
 ---
-description: Empaca el dominio entero en un zip con sus notas de migración, sin mover nada en el origen, para que otro ambiente sepa qué trae y lo normalice allá
+description: Empaca el dominio entero en un zip con sus notas de migración, sin mover nada en el origen, para que otro ambiente sepa qué trae y lo normalice allá. Con --plantilla, solo el método del agente, para que nazcan otros de él
 ---
 
 # /vuelamind-export — el dominio en un zip, con sus notas de migración
 
 Copia el dominio **tal cual está** a un zip y le agrega `MIGRACION.md`: qué trae, dónde quedó cada pieza y qué no viaja. **No mueve, no borra y no corrige nada en el origen.** Normalizar es trabajo del destino, con la palabra de la persona.
+
+Con `--plantilla` es otro modo, con su propio formato: «El modo plantilla», abajo.
 
 ## Qué hace, en orden
 
@@ -172,6 +174,86 @@ Toda ruta de `piezas`, `respaldos_manuales` y `se_ejecuta` es relativa a la raí
 Los nombres de archivo se comparan en NFC, en el zip, en `HUELLAS.txt`, en `RUTAS.tsv` y en el frontmatter: macOS puede guardarlos en NFD.
 
 El exportador escribe siempre `raiz_alias`, el `alias` de cada entrada de `fuera` y el `origen` y el `alias` de `canon`, con `[]` si no hay alias, y `paquetes`, con `[]` si el manifiesto no declara ninguno. Siguen en el `formato: 1`: una clave ausente es de un paquete anterior y el importador puede deducirla; una presente manda sobre lo que deduzca, clave por clave.
+
+## El modo plantilla: `/vuelamind-export --plantilla [<carpeta>]`
+
+Empaca **el método del agente, no su contenido**, para que nazcan otros agentes de él («Nacer de
+una plantilla», en el master). Lo que el agente sabe de su persona y de su gente se queda. No es
+el export completo: no lleva nada de lo de arriba salvo lo que dice esta sección.
+
+Solo exporta una plantilla quien administra el dominio. Si el entorno lo administra, lo hace
+cumplir el entorno.
+
+### Qué lleva y qué no
+
+| Lleva | No lleva |
+|---|---|
+| `papel.md`: el método, escrito por el agente (abajo) | El acta, el alma, la bitácora, el panorama, la cola, las decisiones |
+| `vault/`: el esqueleto de las notas que usa su método, con su estructura (encabezados, columnas de las tablas) y **sin contenido**: ni filas llenas, ni párrafos | La memoria y las transcripciones |
+| `.claude/commands/` y `.claude/skills/`: los que el agente creó. No los del canon (los de `skills/` del canon) ni los de un paquete (`vmp-*`) | Borradores, artefactos y entregables |
+| `PLANTILLA.md` y `HUELLAS.txt` | Credenciales, colmenas y paquetes |
+
+### Pasos
+
+1. **Localizar el dominio**, como en el paso 1 del export. Sin manifiesto, se detiene.
+2. **Armar la plantilla en una carpeta de trabajo fuera del proyecto y del vault.** Ahí se escribe
+   todo; el origen no se toca.
+3. **Escribir `papel.md`**, con estas secciones: para qué es · qué pregunta y en qué orden · cómo
+   arma su entregable · qué entrega · qué no hace · qué hay que preguntarle a su nueva persona.
+   - **Ni nombres, ni respuestas, ni conclusiones, ni ejemplos sacados de su gente.** Si hace falta
+     un ejemplo, se inventa y lo dice: «(inventado)».
+   - Es el método en general: lo que haría con cualquier persona, no lo que hizo con ésta.
+4. **Copiar el esqueleto y los comandos**, según la tabla. Cada nota modelo se vacía en la carpeta
+   de trabajo, nunca en el vault.
+5. **El barrido**, con la herramienta del canon:
+
+       python3 <canon>/herramientas/barrido_plantilla.py <vault> <carpeta de trabajo> [--extra <archivo>]
+
+   Busca en lo que va a salir los nombres y correos del vault, los teléfonos y lo que parece una
+   llave. Antes de correrlo, se le pregunta a la persona si hay nombres de su gente que el vault no
+   tenga; van en `--extra`, en un archivo fuera de la carpeta de trabajo que se borra al terminar.
+   **Cada hallazgo se enseña con archivo y renglón, y no se corrige solo**: la persona dice si se
+   quita, se cambia o se queda. Después se vuelve a correr.
+6. **Enseñar todo antes de empacar:** el papel completo, la lista de archivos y los hallazgos que
+   quedan, con lo que la persona dijo de cada uno. Se le piden `nombre`, `titulo` y `version` (la
+   primera, `1.0.0`). Se empaca solo con su sí.
+7. **Escribir y empacar.** El barrido se corre una última vez sobre lo que va a salir, y sus
+   cuentas (`--json`) van a `barrido`. Luego `PLANTILLA.md` y `HUELLAS.txt`, y el zip
+   `<nombre>-<version>-plantilla.zip` en la carpeta de destino (la del argumento; sin ella, la
+   carpeta padre del proyecto). Se escribe como `.parcial`, con los nombres en UTF-8, y se
+   verifica en el zip como en el paso 8 del export, con la misma última línea:
+   `EXPORTADO: <ruta>` o `NO EXPORTADO: <motivo>`.
+8. **Borrar la carpeta de trabajo** y comprobar que ya no existe.
+
+### El formato de `PLANTILLA.md`
+
+En la raíz del zip, junto a `papel.md`, `vault/`, `.claude/commands/`, `.claude/skills/` y
+`HUELLAS.txt`. Un frontmatter para máquina y un cuerpo corto para la persona: qué es y para qué
+sirve.
+
+```yaml
+---
+formato: 1
+tipo: plantilla
+nombre: <slug>                  # radiografia-de-equipo
+titulo: <texto>                 # Radiografía de equipo
+version: <x.y.z>                # la pone la persona; la primera, 1.0.0
+de: <dominio de origen>
+exportado_utc: <AAAA-MM-DDTHH:MM:SSZ>
+version_marco: <versión del master del dominio>
+papel: papel.md
+se_ejecuta: [<ruta>, ...]       # todo lo de .claude/
+barrido: {buscados: <n>, hallazgos: <n>, herramienta: "barrido_plantilla <versión>"}
+huellas: HUELLAS.txt
+---
+```
+
+- **`barrido` lleva solo cuentas.** Lo buscado son los nombres y correos de la gente del dominio:
+  no se escribe en ningún archivo.
+- `hallazgos` son los que quedaron con el sí de la persona.
+- `HUELLAS.txt`: el `sha256` de cada archivo del zip, menos él mismo, con su ruta.
+- Un importador que reciba un `formato` más nuevo del que entiende, o un `tipo` que no es
+  `plantilla`, se detiene.
 
 ## Qué NO hace
 

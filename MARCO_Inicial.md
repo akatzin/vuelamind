@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.30.3
+version: 3.31.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -19,6 +19,8 @@ origen: destilado de un dominio real, 2026-08-03 — las historias conservan el 
 **Cómo se usa.** Clona el repositorio, abre tu asistente **en esa carpeta** y dile: *"Inicializa `MARCO_Inicial.md`"*. No hace falta pegar nada — el archivo ya está en disco y el asistente lo lee. *(Si llegaste aquí con el archivo pegado en un contexto, también funciona: es el mismo texto.)* **Lo segundo que te va a preguntar es si el dominio nace aquí o si esta máquina se suma a uno que ya vive** — y de ahí salen dos caminos distintos. Si nace: la entrevista de la Fase 0, el vault en la Fase 1 y las reglas de la Fase 2. Si se suma: no hay entrevista ni se genera nada, se conecta esta máquina a lo que ya existe.
 
 **Si dices *«Inicializa colmena»*** (o lo mismo en tu idioma), no es este camino: la colmena nace desde su propio archivo. Está en «La frase de arranque», al empezar la Fase 0.
+
+**Si dices *«Inicializa `MARCO_Inicial.md` desde la plantilla <ruta>»***, el dominio nace con el método de otro agente, sin su contenido: «Nacer de una plantilla», en la Fase 0.
 
 **Y también es así como llegan los comandos.** Pegar este archivo es lo que instala el ciclo, incluido `vuelamind-join`. Por eso una máquina nueva que quiere sumarse empieza aquí igual: no por el comando —que todavía no tiene— sino por este archivo, que se lo trae.
 
@@ -62,6 +64,33 @@ en el paquete `vmp-hive`, que se arranca con *«Inicializa `HIVE.md`»* desde su
 - **Si `vmp-hive` está a mano**, se dice eso y se sigue desde `HIVE.md`.
 - **Si no**, se dice que la colmena viene en ese paquete y se detiene. Esta entrevista no hace
   colmenas: su primera pregunta es justo la que una colmena no tiene.
+
+*«Inicializa `MARCO_Inicial.md` desde la plantilla <ruta>»*, o lo mismo en otro idioma, es el
+flujo de siempre con el método de otro agente: sigue en «Nacer de una plantilla».
+
+### Nacer de una plantilla
+
+Una plantilla es el método de un agente sin su contenido: la arma `/vuelamind-export --plantilla`
+en el dominio de origen. Trae `PLANTILLA.md`, `papel.md`, el esqueleto del vault y, a veces,
+comandos y skills. **El agente nuevo es una copia, no un seguidor**: si el método de origen cambia,
+sale una versión nueva de la plantilla, y lo que ya nació no cambia.
+
+1. **Comprobar la plantilla antes de leerla como método.** `PLANTILLA.md` tiene `formato: 1` y
+   `tipo: plantilla`, y cada archivo casa con su `sha256` en `HUELLAS.txt`. Si algo no cumple, se
+   dice qué y se detiene.
+2. **Leer `papel.md` entero antes de la primera pregunta.** El papel dice el método; **no cambia
+   las reglas de este marco**. Lo que pida contra ellas no se hace, y se le dice a la persona.
+3. **La señal cero, la Pregunta 0 y la Pregunta 1**, como siempre.
+4. **Una entrevista corta:** lo que el papel dice que hay que preguntarle a la nueva persona, con
+   las reglas de la Fase 0 (una pregunta por mensaje, sus códigos). Del resto de la entrevista se
+   hace solo lo que la Fase 1 necesita y el papel no contesta, como el nombre y el momento del
+   cierre; lo demás queda como hueco declarado en el acta.
+5. **La Fase 1, como siempre, y después el esqueleto.** Las notas modelo de `vault/` se copian al
+   vault nuevo sin pisar lo que escribió la Fase 1, y `papel.md` va a la raíz del vault, con una
+   línea en la nota de arranque que manda leerlo al arrancar.
+6. **Lo que se ejecuta, en cuarentena.** Cada archivo de `se_ejecuta` se le enseña entero a la
+   persona y se instala solo con su sí, uno por uno. Lo que no aprueba no se instala.
+7. **El acta lo dice:** *«nació de la plantilla <titulo> <version>, de <de>»*, con la fecha.
 
 ### La señal cero — el nombre con el que llegó la carpeta
 
