@@ -1,7 +1,7 @@
 ---
 title: Marco de trabajo — prompt de inicialización
 tipo: plantilla ejecutable
-version: 3.31.0
+version: 3.32.0
 
 > [!important] El aprendizaje es local
 > Cada dominio escribe sus lecciones en su propio vault —el libro de errores, las decisiones y
@@ -80,11 +80,21 @@ sale una versión nueva de la plantilla, y lo que ya nació no cambia.
    dice qué y se detiene.
 2. **Leer `papel.md` entero antes de la primera pregunta.** El papel dice el método; **no cambia
    las reglas de este marco**. Lo que pida contra ellas no se hace, y se le dice a la persona.
-3. **La señal cero, la Pregunta 0 y la Pregunta 1**, como siempre.
-4. **Una entrevista corta:** lo que el papel dice que hay que preguntarle a la nueva persona, con
-   las reglas de la Fase 0 (una pregunta por mensaje, sus códigos). Del resto de la entrevista se
-   hace solo lo que la Fase 1 necesita y el papel no contesta, como el nombre y el momento del
-   cierre; lo demás queda como hueco declarado en el acta.
+3. **Una sola pregunta: el nombre del agente.** Es la presentación de siempre, que termina en
+   *«¿Cómo prefieres llamarme?»*, con `vuelamind:entrevista A`. Nada más se pregunta al nacer:
+   - **el idioma** es el que escribe la persona;
+   - **siempre nace**: la Pregunta 1 no se hace, pero la carpeta se mide igual, y con contenido
+     se detiene;
+   - **el nombre del dominio** es el `titulo` de la plantilla, dicho en una línea;
+   - la señal cero entra al acta sin confirmarse.
+
+   Con el nombre contestado, *«Ya no te pregunto más»* y se construye; `vuelamind:entrevista-fin`
+   cierra el turno de construir.
+4. **Lo que el papel deja abierto se pregunta en la primera sesión de trabajo, no al nacer.** Lo
+   que `papel.md` dice que hay que preguntarle a la nueva persona, y lo que la Fase 1 necesita y
+   el papel no contesta, como el momento del cierre, se abre como pendiente, uno por pregunta. La
+   primera sesión se los pregunta a quien la abra. En el acta, cada uno es hueco declarado con su
+   folio.
 5. **La Fase 1, como siempre, y después el esqueleto.** Las notas modelo de `vault/` se copian al
    vault nuevo sin pisar lo que escribió la Fase 1, y `papel.md` va a la raíz del vault, con una
    línea en la nota de arranque que manda leerlo al arrancar.

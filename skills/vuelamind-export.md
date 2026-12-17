@@ -200,6 +200,8 @@ cumplir el entorno.
    todo; el origen no se toca.
 3. **Escribir `papel.md`**, con estas secciones: para qué es · qué pregunta y en qué orden · cómo
    arma su entregable · qué entrega · qué no hace · qué hay que preguntarle a su nueva persona.
+   Esto último no se pregunta al nacer: el agente nuevo lo abre como pendientes para su primera
+   sesión de trabajo.
    - **Ni nombres, ni respuestas, ni conclusiones, ni ejemplos sacados de su gente.** Si hace falta
      un ejemplo, se inventa y lo dice: «(inventado)».
    - Es el método en general: lo que haría con cualquier persona, no lo que hizo con ésta.
