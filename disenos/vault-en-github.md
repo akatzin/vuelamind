@@ -1,6 +1,6 @@
 # El vault en GitHub: respaldo y, si se quiere, a la vista
 
-**Estado: diseño, sin construir.** Opcional: un dominio sin la clave `git` no cambia en nada.
+**Estado: diseño decidido, sin construir.** Opcional: un dominio sin la clave `git` no cambia en nada.
 
 ## Qué es
 
@@ -10,7 +10,7 @@ tiene su propio repositorio:
 | Modo | El repositorio | Qué sube | Antes de cada subida |
 |---|---|---|---|
 | `respaldo` | privado, y solo lo lee su dueño | el vault entero, menos lo que nunca sale | que siga privado y sin otros lectores; si no, no sube |
-| `a-la-vista` | público, o compartido con quien la persona diga | solo las rutas que la persona declara | el barrido; con un hallazgo, no sube |
+| `a-la-vista` | público, o compartido con quien la persona diga | el vault entero, menos lo que nunca sale y lo marcado | el barrido; con un hallazgo, no sube |
 
 **El mecanismo del entorno sigue siendo la fuente.** GitHub es una copia de un solo sentido: el
 cierre sube y nada baja solo al vault.
@@ -32,8 +32,8 @@ su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijo
 
 ## Cómo
 
-- **Manifiesto:** `git: <cuenta>/<repo> · respaldo`, y una segunda línea para `a-la-vista`, con
-  sus rutas.
+- **Manifiesto:** `git: <cuenta>/<repo> · respaldo`, y una segunda línea para
+  `<cuenta>/<repo> · a-la-vista`.
 - **En `/vuelamind-commit`:** un paso después del paso 4, con el validador en verde y antes de
   soltar el candado. Corre `herramientas/respaldo_git.py`.
 - **El vault no se vuelve un repositorio.** No se le crea `.git`, para no chocar con la
@@ -67,13 +67,18 @@ su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijo
 Lo que el Bloque D lista no sale nunca, tampoco aquí.
 
 1. **Solo con la palabra de la persona, dada en el chat.** Se anota en `Decisiones.md` con su
-   fecha y con las rutas.
+   fecha.
 2. **Siempre en un repositorio aparte, que empieza desde el estado de ese día.** Pasar el
    respaldo a público expondría su historia entera, no solo lo de hoy.
-3. **El barrido en cada subida.** Corre `barrido_plantilla.py` sobre las rutas declaradas, con
+3. **Sube el vault entero menos lo marcado.** Se marca de dos formas:
+   - una nota, con `a-la-vista: no` en su frontmatter;
+   - una carpeta, con un archivo `.no-a-la-vista` dentro; vale para todo lo que contiene.
+
+   Lo nuevo sale si nadie lo marca, así que la regla que sigue es la red.
+4. **El barrido en cada subida.** Corre `barrido_plantilla.py` sobre lo que va a subir, con
    el inventario del Bloque D como `--extra`. Cada hallazgo se enseña con archivo y renglón, y no
    sube nada hasta que la persona lo resuelve.
-4. **Antes de la primera subida se dice en llano:** *«lo que suba aquí queda en la historia, y
+5. **Antes de la primera subida se dice en llano:** *«lo que suba aquí queda en la historia, y
    quitarlo después no lo borra de quien ya lo vio»*.
 
 ## La entrevista no crece
@@ -84,13 +89,10 @@ activa con *«respalda el vault en GitHub»*. La persona crea el repositorio y g
 su terminal. El asistente comprueba el repositorio, escribe la clave en el manifiesto y hace la
 primera subida y su `comprobar`.
 
-## Decisiones abiertas
+## Decidido (Akatzin, 2026-12-18)
 
-1. ¿`a-la-vista` sube las rutas que la persona declara (recomendado) o el vault entero menos lo
-   marcado?
-2. ¿`a-la-vista` va siempre en un repositorio aparte del respaldo (recomendado) o puede ser el
-   mismo?
-3. Si no sube, ¿el cierre termina con `vuelamind:cierre-ok` y una línea de aviso (recomendado),
-   o queda incompleto?
-4. ¿La herramienta va en el canon (recomendado: es opción del master) o en un paquete premium?
-   `vmp-hive` pasaría a usar la del canon.
+1. `a-la-vista` sube el vault entero menos lo marcado.
+2. `a-la-vista` va siempre en un repositorio aparte del respaldo.
+3. Si no sube, el cierre termina con `vuelamind:cierre-ok` y una línea de aviso; el cierre
+   siguiente lo vuelve a intentar.
+4. La herramienta va en el canon. `vmp-hive` deja su copia y usa la del canon.
