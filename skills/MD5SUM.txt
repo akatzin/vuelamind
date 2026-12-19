@@ -1,6 +1,6 @@
 e8ecedef13590b7b662dced1db61391b  README.md
 c81473b2bae4aad5c09de82b974fa5bd  vuelamind-chat.md
-4651eff2473f0c5672e997d310b96b36  vuelamind-commit.md
+f7a46da628e5ffbd2c1e8183bbea01a7  vuelamind-commit.md
 0ec60c995e74934c0afa848dcba46461  vuelamind-export.md
 fc5001a4bd8f7cfd785b406a54e7e650  vuelamind-help.md
 de12054c810a1c8d70f5d8028ca0230a  vuelamind-join.md

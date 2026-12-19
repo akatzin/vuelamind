@@ -95,11 +95,16 @@ def terminos(vault, extra):
 
 
 def barrer(plantilla, buscados):
+    return barrer_textos(textos(plantilla), buscados)
+
+
+def barrer_textos(pares, buscados):
+    """Hallazgos en cada (ruta relativa, texto). Lo usa también respaldo_git.py."""
     nombres = [t for t, c in buscados.items() if c == "nombre"]
     patron = (re.compile(r"(?<!\w)(?:" + "|".join(re.escape(t) for t in sorted(nombres, key=len, reverse=True))
                          + r")(?!\w)", re.I) if nombres else None)
     hallazgos = []
-    for rel, texto in textos(plantilla):
+    for rel, texto in pares:
         for n, linea in enumerate(texto.splitlines(), 1):
             for clase, p in LLAVES:
                 if p.search(linea):
