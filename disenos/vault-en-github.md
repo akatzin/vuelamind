@@ -74,7 +74,7 @@ Lo que el Bloque D lista no sale nunca, tampoco aquí.
    - una nota, con `a-la-vista: no` en su frontmatter;
    - una carpeta, con un archivo `.no-a-la-vista` dentro; vale para todo lo que contiene.
 
-   Lo nuevo sale si nadie lo marca, así que la regla que sigue es la red.
+   Lo nuevo sale si nadie lo marca.
 4. **El barrido en cada subida.** Corre `barrido_plantilla.py` sobre lo que va a subir, con
    el inventario del Bloque D como `--extra`. Cada hallazgo se enseña con archivo y renglón, y no
    sube nada hasta que la persona lo resuelve.
