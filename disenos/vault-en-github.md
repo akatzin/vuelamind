@@ -43,8 +43,7 @@ su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijo
   3. hace el commit con esa punta como padre;
   4. empuja sin forzar.
 
-  Si el árbol no cambió, no hay commit. Es el mecanismo de `vmp-hive` 0.6.0, generalizado y
-  movido al canon: `vmp-hive` deja su copia y usa ésta.
+  Si el árbol no cambió, no hay commit. `vmp-hive` deja su copia y usa ésta.
 - **Lo que nunca sale:**
   - `.cierre.lock/` y los enlaces simbólicos;
   - lo que el export trata como credencial (llaves, `.env`, `*.pem`, archivos `600`/`400`);
