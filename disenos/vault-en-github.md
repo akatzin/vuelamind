@@ -15,15 +15,14 @@ tiene su propio repositorio:
 **El mecanismo del entorno sigue siendo la fuente.** GitHub es una copia de un solo sentido: el
 cierre sube y nada baja solo al vault.
 
-## Por qué sí es respaldo
+## La historia
 
-El master dice hoy que el método no replica ni respalda nada, y la lección 49 dice que un
-replicador no es deshacer. Esto es otra cosa: **cada cierre es un commit, nunca se fuerza un push
-y la historia no se reescribe**. Por eso una escritura equivocada no pisa la copia buena, que es
-justo lo que la lección 49 le pide a un respaldo.
+**Cada cierre es un commit, nunca se fuerza un push y la historia no se reescribe**: una escritura
+equivocada no pisa la copia buena (lección 49). Al construirse, la nota «dónde vive esto» del
+master deja de decir que el método no respalda nada.
 
-**Una historia que nadie lee no se mantiene.** El 2026-08-28 una casa borró la historia git de
-su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijos:
+**La historia tiene dos lectores fijos**; una que nadie lee no se mantiene (medido el 2026-08-28:
+una casa borró la historia git de su vault porque ningún instrumento la consultaba).
 
 - **`comprobar`** clona el respaldo en una carpeta temporal y compara cada archivo con el vault.
   Corre en el cierre, una vez por semana.
