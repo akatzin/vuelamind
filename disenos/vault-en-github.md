@@ -43,7 +43,8 @@ su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijo
   3. hace el commit con esa punta como padre;
   4. empuja sin forzar.
 
-  Si el árbol no cambió, no hay commit. Es el mecanismo de `vmp-hive` 0.6.0, generalizado.
+  Si el árbol no cambió, no hay commit. Es el mecanismo de `vmp-hive` 0.6.0, generalizado y
+  movido al canon: `vmp-hive` deja su copia y usa ésta.
 - **Lo que nunca sale:**
   - `.cierre.lock/` y los enlaces simbólicos;
   - lo que el export trata como credencial (llaves, `.env`, `*.pem`, archivos `600`/`400`);
@@ -57,8 +58,8 @@ su vault porque ningún instrumento la consultaba. Ésta tiene dos lectores fijo
     órdenes.
 - **El commit:** el mensaje es `cierre <AAAA-MM-DD> · <instancia>`, y el autor es el nombre del
   asistente.
-- **Si no sube, el cierre no se cae.** El reporte dice en una línea por qué no subió, y el
-  vault sigue bien.
+- **Si no sube, el cierre no se cae.** Termina con `vuelamind:cierre-ok` y una línea que dice
+  por qué no subió; el cierre siguiente lo vuelve a intentar.
 - **Varias máquinas:** cada una sube su árbol sobre la punta remota. Gana el último árbol y la
   historia guarda los dos.
 
@@ -68,8 +69,7 @@ Lo que el Bloque D lista no sale nunca, tampoco aquí.
 
 1. **Solo con la palabra de la persona, dada en el chat.** Se anota en `Decisiones.md` con su
    fecha.
-2. **Siempre en un repositorio aparte, que empieza desde el estado de ese día.** Pasar el
-   respaldo a público expondría su historia entera, no solo lo de hoy.
+2. **Siempre en un repositorio aparte, que empieza desde el estado de ese día.**
 3. **Sube el vault entero menos lo marcado.** Se marca de dos formas:
    - una nota, con `a-la-vista: no` en su frontmatter;
    - una carpeta, con un archivo `.no-a-la-vista` dentro; vale para todo lo que contiene.
@@ -83,16 +83,8 @@ Lo que el Bloque D lista no sale nunca, tampoco aquí.
 
 ## La entrevista no crece
 
-No es una pregunta nueva. La nota del final («dónde vive esto») suma una línea: *«Si quieres,
+La nota del final («dónde vive esto») suma una línea: *«Si quieres,
 puede respaldarse también en un repositorio tuyo de GitHub; se activa cuando me lo pidas.»* Se
 activa con *«respalda el vault en GitHub»*. La persona crea el repositorio y guarda la llave en
 su terminal. El asistente comprueba el repositorio, escribe la clave en el manifiesto y hace la
 primera subida y su `comprobar`.
-
-## Decidido (Akatzin, 2026-12-18)
-
-1. `a-la-vista` sube el vault entero menos lo marcado.
-2. `a-la-vista` va siempre en un repositorio aparte del respaldo.
-3. Si no sube, el cierre termina con `vuelamind:cierre-ok` y una línea de aviso; el cierre
-   siguiente lo vuelve a intentar.
-4. La herramienta va en el canon. `vmp-hive` deja su copia y usa la del canon.
