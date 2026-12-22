@@ -25,6 +25,8 @@ El `initPrompt.md` vive en el vault del dominio. Para encontrarlo, en este orden
 
 No en diagonal. Ese archivo suele traer las reglas de trabajo del dominio, los hechos que no hay que volver a suponer al revés, y los errores ya cometidos — que es lo que evita repetirlos.
 
+**Y el rol y la ficha del agente, si existen**: `rol.md` y `ficha.md` en la raíz del vault, o donde los declare el manifiesto (`rol:`, `ficha:`). Son opcionales: si no están, no se dice nada.
+
 ### 3. Correr el validador del dominio
 
 Cada dominio tiene el suyo. Reporta lo que envejeció desde la última sesión: conteos descuadrados, enlaces rotos. Y se corre `python3 herramientas/pendientes.py revisar <vault>` desde el canon: un cerrado sin su párrafo o un índice descuadrado se dice al empezar, no se descubre al cerrar.

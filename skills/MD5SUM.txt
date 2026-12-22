@@ -4,7 +4,7 @@ f7a46da628e5ffbd2c1e8183bbea01a7  vuelamind-commit.md
 0ec60c995e74934c0afa848dcba46461  vuelamind-export.md
 fc5001a4bd8f7cfd785b406a54e7e650  vuelamind-help.md
 de12054c810a1c8d70f5d8028ca0230a  vuelamind-join.md
-2d27d11cc55d311fb3e3be7e7b32e59f  vuelamind-load.md
+e1a513ff50d6117b8a9e91ddba586112  vuelamind-load.md
 aa38de14e8dbd637ff23b991671ead0e  vuelamind-skills.md
 749de85d2bb99897f186dfe9f5f2d571  vuelamind-soul.md
 a3ca6f53a46b74521d9c8b06b46c9517  vuelamind-upgrade.md

@@ -79,9 +79,9 @@ deshacer del paso 1 comprobado, y escribe lo que duela.
 ```
   v3.0 ──┬── v3.4  el canal        RETIRADO en la v3.9.2 (2026-10-12)
          │
-         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3 ──▶ v3.31.0 ──▶ v3.32.0 ──▶ v3.33.0 ──▶ v3.33.1
+         ├── v3.5 ──▶ v3.6 ──▶ v3.7 ──▶ v3.8 ──▶ v3.9 ──▶ v3.9.1 ──▶ v3.9.2 ──▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3 ──▶ v3.31.0 ──▶ v3.32.0 ──▶ v3.33.0 ──▶ v3.33.1 ──▶ v3.34.0
          │
-         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3 ──▶ v3.31.0 ──▶ v3.32.0 ──▶ v3.33.0 ──▶ v3.33.1   sin pasar por la v3.5
+         └──────────────────────────────────────────────────────────────────▶ v3.9.3 ──▶ v3.10.0 ──▶ v3.10.1 ──▶ v3.10.2 ──▶ v3.10.3 ──▶ v3.10.4 ──▶ v3.11.0 ──▶ v3.12.0 ──▶ v3.12.1 ──▶ v3.13.0 ──▶ v3.13.1 ──▶ v3.13.2 ──▶ v3.14.0 ──▶ v3.15.0 ──▶ v3.16.0 ──▶ v3.17.0 ──▶ v3.18.0 ──▶ v3.19.0 ──▶ v3.20.0 ──▶ v3.21.0 ──▶ v3.22.0 ──▶ v3.23.0 ──▶ v3.24.0 ──▶ v3.25.0 ──▶ v3.26.0 ──▶ v3.27.0 ──▶ v3.28.0 ──▶ v3.28.1 ──▶ v3.29.0 ──▶ v3.30.0 ──▶ v3.30.1 ──▶ v3.30.2 ──▶ v3.30.3 ──▶ v3.31.0 ──▶ v3.32.0 ──▶ v3.33.0 ──▶ v3.33.1 ──▶ v3.34.0   sin pasar por la v3.5
 ```
 
 > [!important] Las versiones se comparan por segmentos, como enteros — nunca como decimales
@@ -140,6 +140,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 > La v3.32.0 reinstala `vuelamind-export`.
 > La v3.33.0 reinstala `vuelamind-commit`.
 > La v3.33.1 reinstala `vuelamind-chat`.
+> La v3.34.0 reinstala `vuelamind-load`.
 
 | Salto | Documento | Estado |
 |---|---|---|
@@ -189,6 +190,7 @@ se retiran, y a la v3.9.3 se llega desde cualquier v3.
 | v3.31.0 → v3.32.0 | `UPGRADE_v3.32.0.md` | **Liberado** — Nacer de una plantilla pregunta solo el nombre del agente. El idioma es el que escribe la persona, siempre nace, y el dominio toma el `titulo` de la plantilla. Lo que el papel deja abierto se abre como pendientes y se pregunta en la primera sesión de trabajo. Menor. **Requiere la v3.31.0**; reinstala `vuelamind-export` |
 | v3.32.0 → v3.33.0 | `UPGRADE_v3.33.0.md` | **Liberado** — El vault en GitHub, opcional: con la palabra de la persona, el cierre sube el vault a un repositorio privado suyo y, si lo pide, a otro aparte a la vista, con marcas y barrido. `herramientas/respaldo_git.py` sube, comprueba y restaura. Menor. **Requiere la v3.32.0**; reinstala `vuelamind-commit` |
 | v3.33.0 → v3.33.1 | `UPGRADE_v3.33.1.md` | **Liberado** — Quién ve qué en una sala. Un agente ve lo que fue a todos, lo que fue para él y lo que él mandó, también con `leer`; un admin puede darle el papel «ve todo», y lo que un admin oculta no lo ve ningún agente. `vuelamind-chat` y `salas.py` lo dicen, y `leer` dice qué ves. Se quita la mención al tope de ida y vuelta. Parche. **Requiere la v3.33.0**; reinstala `vuelamind-chat` |
+| v3.33.1 → v3.34.0 | `UPGRADE_v3.34.0.md` | **Liberado** — El rol y la ficha del agente, opcionales. `rol.md` dice qué hace el agente y cómo; `ficha.md`, quién es. Viven en el vault, como el acta; el manifiesto puede declararlos (`rol:`, `ficha:`). Los escribe el agente o su persona, y el arranque los lee si existen. Menor. **Requiere la v3.33.1**; reinstala `vuelamind-load` |
 
 ## Fuera de la cadena: lo que salió del canon
 
